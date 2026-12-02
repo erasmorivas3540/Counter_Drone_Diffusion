@@ -1,6 +1,31 @@
 \begin{abstract}
-\placeholder{ABSTRACT --- about 200 words. Problem; model (diffusing drone, Poisson detection,
-Feynman--Kac); validation; four findings (Q1--Q4); real-world reading; one design rule.}
-% Keywords / MOR application area and OR method (choose from MOR editorial policy, Table 1):
-% [TODO: application area] [TODO: methods, e.g. stochastic processes, simulation, optimization]
+\noindent Deciding where to place the sensors that detect small unmanned aerial vehicles (UAVs)
+around a site has become an everyday planning problem. Many planning models assume that a UAV flies
+straight toward the site, but real UAVs weave, change course, and hover. We model the UAV's position
+as a two-dimensional Brownian motion with drift toward the site, let sensors detect it at a rate
+that falls off with distance, and compute its chance of arriving undetected from a Feynman--Kac
+partial differential equation checked against Monte Carlo simulation. A P\'eclet number (how
+directed the UAV is) and a detection number (sensor strength) govern the problem. Random
+maneuvering raises the UAV's best chance of arriving undetected over 62\% of the parameter range we
+map, by up to 0.42. For six sensors, the best layout we found is a regular ring whose radius grows
+as the UAV becomes more random, and we prove that the ring is a stationary point of the full layout
+problem; when part of the traffic flies straight, one ring keeps every UAV type within 0.05 of its
+best detection probability. Long sensor outages that the UAV can observe can double its chance,
+while brief outages at 90\% availability are offset by one spare sensor. Replacing Brownian motion
+by correlated maneuvers with the same long-run spread makes the UAV easier to detect, so the
+Brownian model overstates its chance and the benefit of maneuvering. In twelve public flight logs,
+straight legs run 1 to 8 m under a pilot (28 m when flown aggressively) and 29 to 109 m on waypoint
+missions: shorter than half a radar or camera footprint, where the Brownian ring remains a good
+plan, but up to four footprints of a short-range acoustic array, where planning for nearly straight
+flight is better.
+
+\medskip
+\noindent{\raggedright\textbf{Keywords:} counter-UAS; sensor placement; Brownian motion; first passage;
+Feynman--Kac; search and detection.\par}
+
+\smallskip
+\noindent{\raggedright\textbf{Application areas:} Homeland Security and Defense; Unmanned Systems.
+\textbf{OR methods:} Stochastic Processes; Simulation; Nonlinear Programming.\par}
+% [TODO] Confirm these against Table 1 of the current MOR editorial policy when selecting them in
+% ScholarOne ("Air and Missile Defense" is an alternative application area).
 \end{abstract}

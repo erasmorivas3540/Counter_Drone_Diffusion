@@ -1,57 +1,216 @@
-% Verified entries only. [TODO] marks references found in the literature check that still need
-% full bibliographic details before they are added.
+% Bibliography for the MOR manuscript. Every entry below was checked against a publisher,
+% arXiv, DBLP, or PubMed record (November 2026) unless marked [TODO].
 
+% ---------------------------------------------------------------- search and detection
+@article{Koopman1956a,
+  author  = {Koopman, Bernard O.},
+  title   = {The Theory of Search. {I}. Kinematic Bases},
+  journal = {Operations Research}, year = {1956}, volume = {4}, number = {3}, pages = {324--346}
+}
+@article{Koopman1956b,
+  author  = {Koopman, Bernard O.},
+  title   = {The Theory of Search. {II}. Target Detection},
+  journal = {Operations Research}, year = {1956}, volume = {4}, number = {5}, pages = {503--531}
+}
+@book{Stone1975,
+  author = {Stone, Lawrence D.}, title = {Theory of Optimal Search},
+  publisher = {Academic Press}, address = {New York}, year = {1975}
+}
+@book{Washburn2002,
+  author = {Washburn, Alan R.}, title = {Search and Detection}, edition = {4th},
+  publisher = {INFORMS}, address = {Linthicum, MD}, year = {2002}
+}
+@book{AlpernGal2003,
+  author = {Alpern, Steve and Gal, Shmuel},
+  title = {The Theory of Search Games and Rendezvous},
+  publisher = {Kluwer Academic Publishers}, address = {Boston}, year = {2003}
+}
+
+% ---------------------------------------------------------------- sensor networks
+@inproceedings{Meguerdichian2001,
+  author = {Meguerdichian, Seapahn and Koushanfar, Farinaz and Qu, Gang and Potkonjak, Miodrag},
+  title = {Exposure in Wireless Ad-Hoc Sensor Networks},
+  booktitle = {Proceedings of the 7th Annual International Conference on Mobile Computing and Networking (MobiCom)},
+  year = {2001}, pages = {139--150}
+}
+@inproceedings{KumarLaiArora2005,
+  author = {Kumar, Santosh and Lai, Ten H. and Arora, Anish},
+  title = {Barrier Coverage with Wireless Sensors},
+  booktitle = {Proceedings of the 11th Annual International Conference on Mobile Computing and Networking (MobiCom)},
+  year = {2005}, pages = {284--298}
+}
+@inproceedings{DousseTavoularisThiran2006,
+  author = {Dousse, Olivier and Tavoularis, Christina and Thiran, Patrick},
+  title = {Delay of Intrusion Detection in Wireless Sensor Networks},
+  booktitle = {Proceedings of the 7th ACM International Symposium on Mobile Ad Hoc Networking and Computing (MobiHoc)},
+  year = {2006}, doi = {10.1145/1132905.1132923}
+}
+@inproceedings{MalikMartinsSwami2011,
+  author = {Malik, Waseem A. and Martins, Nuno C. and Swami, Ananthram},
+  title = {Optimal Sensor Placement for Intruder Detection: New Design Principles},
+  booktitle = {Proceedings of the 49th Annual Allerton Conference on Communication, Control, and Computing},
+  year = {2011}, pages = {1537--1543}
+}
+@article{CraparoKaratasKuhn2017,
+  author = {Craparo, Emily M. and Karatas, Mumtaz and Kuhn, Tobias U.},
+  title = {Sensor Placement in Active Multistatic Sonar Networks},
+  journal = {Naval Research Logistics}, year = {2017}, volume = {64}, number = {4}, pages = {287--304},
+  doi = {10.1002/nav.21746}
+}
+@inproceedings{KimStilwell2025,
+  author = {Kim, Mingyu and Stilwell, Daniel J. and Yetkin, Harun and Jimenez, Jorge G.},
+  title = {Near-Optimal Sensor Placement for Detecting Stochastic Target Trajectories in Barrier Coverage Systems},
+  booktitle = {Proceedings of the IEEE International Systems Conference (SysCon)},
+  year = {2025}, pages = {1--7}
+}
+
+% ---------------------------------------------------------------- counter-UAS
+@article{BesadaEtAl2022,
+  author = {Besada, Juan A. and Campa{\~n}a, Ivan and Carrami{\~n}ana, David and Bergesio, Luca and de Miguel, Gonzalo},
+  title = {Review and Simulation of Counter-{UAS} Sensors for Unmanned Traffic Management},
+  journal = {Sensors}, year = {2022}, volume = {22}, number = {1}, pages = {189},
+  doi = {10.3390/s22010189}
+}
+@article{WangLiuSong2021,
+  author = {Wang, Jian and Liu, Yongxin and Song, Houbing},
+  title = {Counter-Unmanned Aircraft System(s) ({C-UAS}): State of the Art, Challenges, and Future Trends},
+  journal = {IEEE Aerospace and Electronic Systems Magazine}, year = {2021}, volume = {36}, number = {3}
+}
+@misc{KimPantEtAl2026,
+  author = {Kim, Jaehyeok and Pant, Kartik A. and Kinerson, Joseph and Sommer-Kohrt, Kylie and others},
+  title = {A Surveillance Evasion Game with Continuous Sensor Redeployment via Bilevel Optimization},
+  howpublished = {arXiv:2605.27917}, year = {2026}
+}
+
+% ---------------------------------------------------------------- diffusion and traps
+@article{HolcmanSchuss2014,
+  author = {Holcman, David and Schuss, Zeev},
+  title = {The Narrow Escape Problem},
+  journal = {SIAM Review}, year = {2014}, volume = {56}, number = {2}, pages = {213--257}
+}
 @article{KolokolnikovTitcombeWard2005,
   author  = {Kolokolnikov, Theodore and Titcombe, Michele S. and Ward, Michael J.},
   title   = {Optimizing the fundamental {N}eumann eigenvalue for the {L}aplacian in a domain with small traps},
   journal = {European Journal of Applied Mathematics},
   year    = {2005}, volume = {16}, pages = {161--200}
 }
+@book{Redner2001,
+  author = {Redner, Sidney}, title = {A Guide to First-Passage Processes},
+  publisher = {Cambridge University Press}, address = {Cambridge}, year = {2001}
+}
 @book{Oksendal2003,
   author = {{\O}ksendal, Bernt}, title = {Stochastic Differential Equations: An Introduction with Applications},
-  edition = {6th}, publisher = {Springer}, year = {2003}
+  edition = {6th}, publisher = {Springer}, address = {Berlin}, year = {2003}
 }
+@article{UhlenbeckOrnstein1930,
+  author = {Uhlenbeck, George E. and Ornstein, Leonard S.},
+  title = {On the Theory of the {B}rownian Motion},
+  journal = {Physical Review}, year = {1930}, volume = {36}, number = {5}, pages = {823--841}
+}
+@article{Singer1970,
+  author = {Singer, Robert A.},
+  title = {Estimating Optimal Tracking Filter Performance for Manned Maneuvering Targets},
+  journal = {IEEE Transactions on Aerospace and Electronic Systems}, year = {1970},
+  volume = {AES-6}, number = {4}, pages = {473--483}
+}
+@article{LiJilkov2003,
+  author = {Li, X. Rong and Jilkov, Vesselin P.},
+  title = {Survey of Maneuvering Target Tracking. {P}art {I}: Dynamic Models},
+  journal = {IEEE Transactions on Aerospace and Electronic Systems}, year = {2003},
+  volume = {39}, number = {4}, pages = {1333--1364}, doi = {10.1109/TAES.2003.1261132}
+}
+@article{SmithEtAl2022,
+  author = {Smith, Peter J. and Singh, Ikram and Dmochowski, Pawel A. and Coon, Justin P. and
+            Green, Richard D.},
+  title = {Flexible Mobility Models Using Stochastic Differential Equations},
+  journal = {IEEE Transactions on Vehicular Technology}, year = {2022},
+  volume = {71}, number = {4}, pages = {4312--4321}, doi = {10.1109/TVT.2022.3146407}
+}
+@article{WanEtAl2013,
+  author = {Wan, Yan and Namuduri, Kamesh and Zhou, Yi and Fu, Shengli},
+  title = {A Smooth-Turn Mobility Model for Airborne Networks},
+  journal = {IEEE Transactions on Vehicular Technology}, year = {2013},
+  volume = {62}, number = {7}, pages = {3359--3370}
+}
+@inproceedings{XieEtAl2013,
+  author = {Xie, Junfei and Wan, Yan and Namuduri, Kamesh and Fu, Shengli and
+            Peterson, Gilbert L. and Raquet, John F.},
+  title = {Estimation and Validation of the {3D} Smooth-Turn Mobility Model for Airborne Networks},
+  booktitle = {Proceedings of the IEEE Military Communications Conference (MILCOM 2013)},
+  year = {2013}, pages = {556--561}, doi = {10.1109/MILCOM.2013.101}
+}
+@inproceedings{RoyEtAl2022,
+  author = {Roy, Sandip and Petrizze, David and Dihel, Logan and Xue, Mengran and Dolph, Chester
+            and Holbrook, Henry},
+  title = {Using Trajectory Smoothness Metrics to Identify Drones in Radar Track Data},
+  booktitle = {AIAA Aviation 2022 Forum}, address = {Chicago, IL}, year = {2022},
+  note = {NASA Technical Reports Server document 20220006977}
+}
+@article{CodlingPlankBenhamou2008,
+  author = {Codling, Edward A. and Plank, Michael J. and Benhamou, Simon},
+  title = {Random Walk Models in Biology},
+  journal = {Journal of the Royal Society Interface}, year = {2008},
+  volume = {5}, number = {25}, pages = {813--834}, doi = {10.1098/rsif.2008.0014}
+}
+
+% ---------------------------------------------------------------- analysis and numerics
 @book{Clarke1983,
   author = {Clarke, Frank H.}, title = {Optimization and Nonsmooth Analysis},
-  publisher = {Wiley}, year = {1983}
+  publisher = {Wiley}, address = {New York}, year = {1983}
 }
 @book{GilbargTrudinger2001,
   author = {Gilbarg, David and Trudinger, Neil S.},
-  title = {Elliptic Partial Differential Equations of Second Order}, publisher = {Springer}, year = {2001}
+  title = {Elliptic Partial Differential Equations of Second Order}, publisher = {Springer},
+  address = {Berlin}, year = {2001}
 }
 @article{Higham2001,
   author = {Higham, Desmond J.},
   title = {An algorithmic introduction to numerical simulation of stochastic differential equations},
   journal = {SIAM Review}, year = {2001}, volume = {43}, number = {3}, pages = {525--546}
 }
+@article{Gobet2000,
+  author = {Gobet, Emmanuel},
+  title = {Weak Approximation of Killed Diffusion Using {E}uler Schemes},
+  journal = {Stochastic Processes and their Applications}, year = {2000}, volume = {87}, number = {2},
+  pages = {167--197}
+}
+
+% ---------------------------------------------------------------- sensor and UAV data
 @misc{DSIACsUAS,
   author = {{DSIAC}}, title = {Detection and Classification of Small {UAS} for Threat Neutralization},
-  howpublished = {Defense Systems Information Analysis Center},
+  howpublished = {Defense Systems Information Analysis Center}, year = {n.d.},
   note = {\url{https://dsiac.dtic.mil/articles/detection-and-classification-of-small-uas-for-threat-neutralization}}
 }
-@misc{DroneRadarATR2023,
-  title = {Introduction to Drone Detection Radar with Emphasis on Automatic Target Recognition ({ATR}) Technology},
-  howpublished = {arXiv:2307.10326}, year = {2023},
-  note = {[TODO: authors]}
+% [TODO] add the access date and publication year for DSIACsUAS, KongsbergDR100, DJIMavic3Pro.
+@misc{KongsbergDR100,
+  author = {{Kongsberg}}, title = {{DR100 C-UAS} Radar Datasheet}, year = {2026},
+  note = {\url{https://www.kongsberg.com}}
 }
-@misc{CUASSurvey2020,
-  title = {Counter-Unmanned Aircraft System(s) ({C-UAS}): State of the Art, Challenges and Future Trends},
-  howpublished = {arXiv:2008.12461}, year = {2020},
-  note = {[TODO: authors]}
+@misc{DJIMavic3Pro,
+  author = {{DJI}}, title = {{Mavic 3 Pro} Specifications}, year = {n.d.},
+  note = {\url{https://www.dji.com/us/mavic-3-pro/specs}}
 }
 @article{Ghouli2026,
   author = {Ghouli, Zakaria},
   title = {Passive acoustic detection and localization of drones using {MEMS} microphones and machine learning},
-  journal = {Acta Acustica}, year = {2026}, volume = {10}, pages = {12}
+  journal = {Acta Acustica}, year = {2026}, volume = {10}, pages = {12}, doi = {10.1051/aacus/2026008}
 }
-@misc{KongsbergDR100,
-  author = {{Kongsberg}}, title = {{DR100 C-UAS} radar datasheet}, year = {2026},
-  note = {\url{https://www.kongsberg.com}}
+@techreport{BirchWoo2017,
+  author = {Birch, Gabriel C. and Woo, Bryana L.},
+  title = {Counter Unmanned Aerial Systems Testing: Evaluation of {VIS}, {SWIR}, {MWIR}, and {LWIR} Passive Imagers},
+  institution = {Sandia National Laboratories}, address = {Albuquerque, NM},
+  type = {Report}, number = {SAND2017-0921}, year = {2017},
+  note = {\url{https://www.osti.gov/servlets/purl/1342469}}
 }
-@misc{DJIMavic3Pro,
-  author = {{DJI}}, title = {Mavic 3 Pro specifications}, note = {\url{https://www.dji.com/us/mavic-3-pro/specs}}
+
+% ---------------------------------------------------------------- flight logs
+@inproceedings{MeierEtAl2015,
+  author = {Meier, Lorenz and Honegger, Dominik and Pollefeys, Marc},
+  title = {{PX4}: A Node-Based Multithreaded Open Source Robotics Framework for Deeply Embedded Platforms},
+  booktitle = {2015 IEEE International Conference on Robotics and Automation (ICRA)},
+  year = {2015}, pages = {6235--6240}, doi = {10.1109/ICRA.2015.7140074}
 }
-% [TODO] Dousse, Tavoularis, Thiran (2006) -- intrusion detection delay in sensor networks: confirm venue.
-% [TODO] Kim et al. (ICCAS 2025; arXiv 2605.27917) -- planned-evasion counter-UAS: confirm authors/title.
-% [TODO] Ball and Wesolkowski (2015); Sammartino et al. (2026); Eagle (1987): confirm details.
-% [TODO] Switchblade and Shahed-136 specifications: replace Wikipedia with primary sources.
+@misc{PX4FlightReview,
+  author = {{PX4 Autopilot}}, title = {Flight Review: Public Flight Log Database},
+  year = {2026}, note = {\url{https://review.px4.io}; logs released under CC BY 4.0; accessed 1 December 2026}
+}

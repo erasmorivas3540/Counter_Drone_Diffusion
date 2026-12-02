@@ -1,0 +1,53 @@
+\section{When Maneuvers Have Memory}\label{sec:memory}
+
+The Brownian UAV can change direction at every instant. We now replace it by the correlated-maneuver
+model \eqref{eq:ouv}, which keeps the long-run spread $D=\sigma_v^2\tau_c$ but makes the UAV fly
+straight legs of typical length $\ell=\sigma_v\tau_c$. In footprint units the model adds one number to
+$\Pe$ and $\Da$, the persistence length $\ell/\rho$; at fixed $\Pe$, the Brownian model is the limit
+$\ell/\rho\to0$ and the straight-line model the limit $\ell/\rho\to\infty$. Estimates use 20{,}000 to
+50{,}000 simulated paths and the same random numbers for every ring radius compared; the midpoint
+between sensors remained the UAV's best entry point in every case we checked.
+
+\paragraph{The UAV's Chance} Figure~\ref{fig:memory}a follows the three UAV types, each against its
+best ring, as $\ell/\rho$ grows with $D$ fixed. Memory makes the UAV easier to detect. The gap to the
+Brownian value closes as the legs shorten, but slowly: legs of 0.01 to 0.07 footprints still lower
+the chance by 1.4\% to 4.8\%. It is widest for legs of 1.2 to 1.4 footprints, where the wandering
+UAV's chance is 23\% lower and the mixed UAV's 17\% lower; the directed UAV's never drops by more
+than 4\%. The scenarios with stronger sensors ($\Da$ of 4.7 to 12.5) fall further, to 0.38 to 0.84 of
+the Brownian value. With legs of several footprints the chance climbs back toward the straight-line value. Two
+effects lower the chance. A Brownian path that comes near the response line crosses it almost
+surely, while a UAV with memory crosses only if it is heading inward; and because Brownian motion
+spreads at every scale, a Brownian UAV reaches the line sooner, and spends less time near the
+sensors, than one that moves at finite speed (in scenario~6 of Section~\ref{sec:realworld} the mean
+flight time is 15~s for the Brownian UAV and 62~s with memory). For legs shorter than a footprint,
+all three types are detected more often than the Brownian model predicts.
+
+\begin{figure}[tbp]\centering\floatspacing
+\includegraphics[width=\textwidth]{fig11_memory.pdf}
+\caption{Correlated maneuvers with the long-run spread $D$ held fixed, six sensors, $d=2$, $\Da=1$.
+(a) The UAV's best chance against the Brownian model's best ring, divided by the Brownian value,
+against the persistence length; diamonds are the scenarios of Section~\ref{sec:realworld} at their
+own $\Pe$ and $\Da$. (b) The best ring under correlated maneuvers, as the fraction of the way from
+the straight-line ring (0) to the Brownian ring (1).}
+\label{fig:memory}
+\end{figure}
+
+\paragraph{The Best Ring} As the legs lengthen, the best ring moves from the Brownian ring toward the
+straight-line ring (Figure~\ref{fig:memory}b): measured as the fraction of the way from the
+straight-line ring to the Brownian ring, it sits at about 0.9 for legs of a tenth of a footprint,
+0.5 to 0.7 for half a footprint, 0.3 to 0.5 for one footprint, and 0.15 to 0.3 for two, and the
+scenarios follow the same trend. The Brownian ring therefore remains a good plan while $\ell/\rho$ is
+at most about 0.5: against the wandering UAV with $\ell/\rho=0.5$ it allows a chance of 0.373,
+against 0.363 at the best ring and 0.429 at the straight-line ring. With longer legs it is too wide
+and the straight-line ring is the better plan: at $\ell/\rho=2$ the Brownian ring allows 0.340, the
+straight-line ring 0.283, and the best ring 0.268.
+
+\paragraph{The Benefit of Maneuvering} Memory shrinks the benefit of random maneuvering. Where the
+Brownian model shows one of its largest gains ($\Pe=0.1$, $\Da=1.29$: 0.458 against 0.054 for
+straight flight), legs of 1, 3.2, and 10 footprints give 0.219, 0.114, and 0.071, still above
+straight flight but by at most 0.16 rather than 0.40. At $\Pe=0.35$, $\Da=0.77$ the Brownian gain of
+0.16 falls to 0.04 with legs of half a footprint and turns into a loss of 0.01 to 0.03 with longer
+legs, and where the Brownian model shows a loss ($\Pe=2.3$, $\Da=0.28$), memory deepens it from
+0.047 to 0.063--0.071 for legs up to about a footprint. The regime map of
+Section~\ref{sec:randomness} thus shows where random maneuvering can help the UAV; how much of the
+gain a real UAV keeps depends on its straight legs.

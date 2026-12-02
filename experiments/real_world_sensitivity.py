@@ -1,9 +1,9 @@
-"""How much do the real-world conclusions depend on the assumed inputs?
+"""How much do the real-world conclusions depend on the least certain inputs?
 
-real_world_mapping.py had to assume two inputs for which no published values exist: the time
-to an actionable detection (sets Da) and the drone's maneuver statistics (set D, hence Pe).
-This script halves and doubles each, independently (3 x 3 = 9 cases per scenario), and
-reports for each scenario the range of:
+real_world_mapping.py assumes the time to an actionable detection (sets Da), for which no
+published values exist, and takes the UAV's maneuver statistics (set D, hence Pe) from a small
+sample of public flight logs. This script halves and doubles each, independently (3 x 3 = 9
+cases per scenario), and reports for each scenario the range of:
 
     Pe and Da; the regime (wandering Pe < 1, mixed 1-20, directed > 20); the best ring radius;
     the drone's chance against it; and the cost of planning with a straight-line ring.
@@ -67,7 +67,7 @@ def main():
         w.writeheader()
         w.writerows(rows)
 
-    lines = ["# Sensitivity of the real-world scenarios to the assumed inputs", "",
+    lines = ["# Sensitivity of the real-world scenarios to the least certain inputs", "",
              "Time to an actionable detection and maneuver diffusion each halved and doubled "
              "(9 cases per scenario). Ranges are min-max over the 9 cases.", "",
              "| ID | Scenario | Pe | Da | Regimes seen | Best ring (m) | Drone's chance | "

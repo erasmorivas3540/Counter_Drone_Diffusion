@@ -1,3 +1,15 @@
 \section{Conclusion}\label{sec:conclusion}
-% Page budget: ~0.5 page.
-\placeholder{Conclusion.}
+
+We modeled a UAV approaching a defended site as a Brownian motion with drift. In this model random
+maneuvering helps the UAV over most of the parameter range, not merely by changing its travel time,
+and hurts only against weak sensors. Against six sensors the best layout we found is a regular ring whose
+radius grows with the UAV's randomness; the UAV's best entry point is provably midway between
+sensors, the best ring is a stationary point of the full layout problem, and one intermediate ring
+serves traffic that mixes straight-line and random UAVs. One or two spare sensors cover brief
+outages, but long outages that the UAV can observe can double its chance. Maneuvers with memory make
+the UAV easier to detect, so the Brownian model errs on the side of the UAV, and its layouts can be
+trusted while the UAV's straight legs are short compared with a sensor's footprint. Public flight
+logs put those legs at 1 to 8~m for pilot-flown rotorcraft, 28~m for an aggressive flight, and 29 to
+109~m for waypoint missions: short for radar and camera networks, but as long as an acoustic array's
+footprint or longer for agile or searching UAVs, against which acoustic arrays should be planned
+nearly as for straight-line flight.

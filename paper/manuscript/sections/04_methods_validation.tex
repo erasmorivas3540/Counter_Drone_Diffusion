@@ -1,11 +1,63 @@
 \section{Numerical Methods and Validation}\label{sec:methods}
-% Page budget: ~3 pages. Sources: README.md (numerical methods), results/validation.md,
-% experiments/validation_report.py, tests/.
-\subsection{Finite-Difference Solver}
-\placeholder{Polar grid, conservative diffusion, hybrid drift scheme, ghost ring, sparse direct solve.}
-\subsection{Monte Carlo Simulator}
-\placeholder{Euler--Maruyama, survival weights, Brownian-bridge crossing, half-step refund.}
-\subsection{Validation Ladder}
-\placeholder{Rungs 1--5 and results (max |z| = 1.98; orders 1.99 central, 0.99 upwind).}
-\placeholder{FIGURE: figures/validation.png (re-render in grayscale).}
-\placeholder{TABLE: validation summary from results/validation.md.}
+
+We compute $u_s$ two independent ways and check both against exact answers; the code and every
+result are in the repository listed in the back matter.
+
+\paragraph{Finite-Difference Solver} The PDE \eqref{eq:pde} is discretized on a uniform polar
+grid, with radial diffusion in conservative form, a periodic three-point stencil in angle, and
+central differences for the drift wherever the cell P\'eclet number $vh/2D$ is at most one (upwind
+elsewhere). A mirrored ghost ring imposes the reflecting edge. Every off-diagonal coefficient is
+nonnegative, so the discrete solution obeys a maximum principle and stays in $[0,1]$. The sparse
+system is solved directly; a $400\times512$ grid takes about three seconds. Sensors enter only
+through $-\kappa_s$ on the diagonal, which makes gradients with respect to sensor positions cheap
+(Section~\ref{sec:ringopt}). Reported values use grids of at least $400\times256$ points, except the
+redundancy counts of Section~\ref{sec:downtime}, which use 200 radial points; layout searches use a
+$200\times128$ grid, accurate to about $5\times10^{-4}$ in the UAV's best chance.
+
+\paragraph{Monte Carlo Simulators} The Brownian simulator advances \eqref{eq:sde} by
+Euler--Maruyama steps \citep{Higham2001} with $\Delta t=0.01$; each path carries the survival weight
+$\exp(-\int\kappa_s)$, accumulated by the trapezoid rule, and the outer edge reflects paths by
+mirroring. A path outside the arrival disk at both ends of a step may have touched it in between,
+which happens with the Brownian-bridge probability
+$\exp(-2\delta_{\rm old}\delta_{\rm new}/\sigma^2\Delta t)$, where $\delta$ is the distance to the
+edge \citep{Gobet2000}, and an arriving path is charged half of its last step's hazard. The
+correlated-maneuver simulator advances position and maneuver velocity together, drawing the
+velocity and its integral over each step from their exact joint Gaussian law, so the maneuver part
+has no time-step error for any $\tau_c$; arrival is detected by testing the chord between the ends of
+each step against the arrival disk, and the hazard is charged up to the crossing point. Its steps
+are at most $\tau_c/5$ and $0.005$; with $\tau_c$ far below the step it is a Brownian simulator. It can
+also draw each detection as an event of the Poisson process along the path instead of carrying
+survival weights.
+
+\paragraph{Validation Ladder} Rung~1 is a straight approach in one dimension at a constant
+detection rate, where $u(x)=e^{mx}$ with $m=(v-\sqrt{v^2+2\sigma^2\kappa})/\sigma^2$; Rung~2 is the
+plane with no drift and a constant rate, solved by modified Bessel functions; Rung~3 adds radial
+drift; Rung~4 checks grid convergence; and Rung~5 is a ring of four Gaussian sensors, with the PDE
+on a $400\times512$ grid as reference. All ten Monte Carlo estimates (200{,}000 paths each) agree
+with their references, with largest $|z|=1.98$ and mean $z=+0.21$ (Table~\ref{tab:validation}); the
+PDE matches the exact references to within $3\times10^{-5}$; and errors shrink at the expected rates,
+with fitted orders 1.99 for the central scheme, 0.99 for upwind, and 1.99 on the sensor ring.
+Without the bridge and half-step corrections the Brownian simulator is biased by $-0.050$ at
+$\Delta t=0.1$; with them the bias stays below $0.001$ at every step tested. The correlated-maneuver
+simulator reproduces the straight-line closed form to within $10^{-6}$ when $\sigma_v=0$ and matches
+the PDE within Monte Carlo error when $\tau_c$ is far below its step. Drawing detections as events
+along 100{,}000 paths gives the same detection probabilities as the survival weights and the PDE,
+to within 0.003 ($|z|\le1.4$), for straight-line, Brownian, and correlated UAVs. The automated test suite
+(66 checks) also confirms that computed values are probabilities, that the ring's symmetries
+hold, that more detection always lowers $u$, that the adjoint gradient of
+Section~\ref{sec:ringopt} matches finite differences, that the downtime simulator matches its exact
+limits, and that the correlated-maneuver steps match a fine-step simulation.
+
+\begin{table}[tbp]\centering\floatspacing\small
+\caption{Selected rungs of the validation ladder (Monte Carlo: 200{,}000 paths, 95\% half-widths;
+$z$ is the reference minus the estimate over its standard error). The repository reports all
+ten comparisons.}\label{tab:validation}
+\begin{tabular}{@{}llcccr@{}}\toprule
+Rung & Case & Reference & PDE & Monte Carlo & $z$\\\midrule
+1 & 1D closed form, $\sigma=1$ & 0.48092 & --- & $0.48068\pm0.00107$ & $+0.44$\\
+2 & no drift, Bessel, reflecting edge & 0.15052 & 0.15054 & $0.15006\pm0.00107$ & $+0.84$\\
+3 & radial drift, absorbing edge & 0.34065 & 0.34066 & $0.34163\pm0.00097$ & $-1.98$\\
+5 & four-sensor ring, between sensors & 0.20544 & --- & $0.20548\pm0.00071$ & $-0.10$\\
+\bottomrule
+\end{tabular}
+\end{table}

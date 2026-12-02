@@ -68,12 +68,17 @@ simulate_u([4.5, 0.0], scn)              # Monte Carlo estimate with a 95% inter
 | `src/cdd/montecarlo.py` | `simulate_u` (2D) and `simulate_u_1d`, returning an estimate and 95% interval |
 | `src/cdd/pde.py` | `solve`: polar-grid finite differences and a sparse direct solve; `build_system` exposes the matrix |
 | `src/cdd/adjoint.py` | Adjoint gradient of the drone's best chance (soft maximum) with respect to sensor positions |
+| `src/cdd/correlated.py` | `simulate_u_ou`: correlated maneuvers (Ornstein-Uhlenbeck maneuver velocity), exact step law, optional detections drawn as Poisson events |
+| `experiments/ou_velocity_check.py` | Correlated maneuvers vs the Brownian model: persistence sweep, best ring, Question 1 rerun, scenarios, event check (Parts A-F, about 1 hour on two cores) |
+| `experiments/flight_logs/` | Maneuver statistics (sigma_v, tau_c, persistence length) of real UAV flights from PX4 ULog files: `ulog_persistence.js` (browser/Node) and its Python twin `flight_persistence.py`; data sources and selection in its README; results in `results/flight_persistence_px4.*` and `results/flight_screening_px4.csv` |
+| `experiments/real_world_mapping.py`, `real_world_sensitivity.py` | Section 9 scenarios in physical units (sourced sensor ranges, measured maneuver statistics) and their sensitivity |
+| `experiments/straight_mix.py` | Straight-line and Brownian UAVs together: detection probability by type, best ring for mixed traffic, minimax-regret ring (about 5 minutes) |
 | `experiments/q3_*.py` | Question 3: best ring, sensitivity, free-layout searches (structured families, gradient, seeded evolutionary, multi-start), comparison table |
 | `experiments/run_q3_layout_searches.sh` | Runs the three Q3 layout searches in order; resumable from `results/checkpoints/` |
 | `experiments/bnb_straight.py` | Branch-and-bound certificate for straight-line drones (K = 4 certified to 2e-4) |
 | `experiments/theory_checks/` | Scripts reproducing every number in the theory section |
 | `paper/theory_section.tex` | Draft theory section (compiles on its own) |
-| `tests/` | The validation ladder (rungs 1–5) plus structural checks |
+| `tests/` | The validation ladder (rungs 1–5), structural checks, and the correlated-maneuver limits (66 tests) |
 | `experiments/validation_report.py` | Reruns the ladder with more paths; tables and figure for the paper |
 | `results/`, `figures/` | Generated outputs |
 | `configs/`, `paper/` | For Phase 2 experiment settings and the manuscript |

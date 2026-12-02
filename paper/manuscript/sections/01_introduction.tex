@@ -1,10 +1,55 @@
 \section{Introduction}\label{sec:intro}
-% Page budget: ~3 pages.
-\placeholder{Motivation: small-UAS threat; layered counter-UAS; where sensors go matters.}
-\placeholder{Gap: planners and most models assume straight-line or fully informed intruders;
-the intermediate, randomly maneuvering intruder is unstudied (see Section~\ref{sec:related}).}
-\placeholder{Questions Q1--Q4, each in one line: Q1 does randomness help the drone (regime map);
-Q2 does it survive an equal-time comparison; Q3 where to put the sensors; Q4 what sensor
-downtime does and how much redundancy offsets it.}
-\placeholder{Contributions list (also the separate MOR statement of contribution).}
-\placeholder{Roadmap of the paper.}
+
+Small unmanned aerial vehicles (UAVs) are cheap, widely available, and hard to detect: they have
+small radar cross-sections, fly low and slowly, and can be mistaken for birds
+\citep{WangLiuSong2021,BesadaEtAl2022}. Airports, power plants, stadiums, and military
+installations therefore rely on counter-unmanned aircraft system (counter-UAS) networks of radar,
+radio-frequency, electro-optical and infrared (EO/IR), and acoustic sensors. Each sensor covers a
+limited footprint and budgets are fixed, so where the sensors go is a planning decision made again
+for every site.
+
+To evaluate a layout, a planner needs a model of how the UAV moves, and two models dominate. The
+straight-line UAV flies directly at its destination, so its chance of detection is fixed by the
+coverage along one ray; much of the barrier-coverage literature assumes such paths
+\citep{KumarLaiArora2005,KimStilwell2025}. The fully informed UAV knows every sensor's position and
+plans the route of least exposure \citep{Meguerdichian2001,KimPantEtAl2026}. Real flight falls
+between the two: a UAV heads for a destination, but gusts, manual piloting, course corrections,
+search patterns, hovering, and deliberate weaving bend its path without any knowledge of the
+sensors.
+
+We model this intermediate behavior as Brownian motion with drift: the drift carries the UAV toward
+the site, and the Brownian part stands for the maneuvers an observer cannot predict. This is the
+standard coarse-grained description of correlated random motion, since a velocity that fluctuates
+with spread $\sigma_v$ and correlation time $\tau_c$ moves the UAV, over times longer than $\tau_c$,
+like a Brownian motion with diffusion coefficient $\sigma_v^2\tau_c$ \citep{UhlenbeckOrnstein1930};
+the same idea underlies maneuvering-target models in tracking \citep{Singer1970,LiJilkov2003}.
+Sensors detect the UAV as a Poisson process whose rate falls off with distance \citep{Koopman1956b},
+and the chance that the UAV arrives undetected solves an elliptic partial differential equation
+(PDE) by the Feynman--Kac formula. Because UAV flight looks Brownian only on scales longer than its
+straight legs, we also test the answers that depend most on the motion model against the
+correlated-velocity model that the Brownian one approximates, and we measure the legs in public
+flight logs. We ask five questions:
+\begin{enumerate}[label=(Q\arabic*), leftmargin=3.2em, itemsep=0pt]
+\item Does random maneuvering help the UAV arrive undetected, or does it hurt?
+\item Is any advantage only a matter of speed, or does randomness itself help?
+\item Where should a fixed number of sensors go, including when some UAVs fly straight?
+\item What does sensor downtime do, and how many extra sensors make up for it?
+\item Which answers survive when maneuvers have memory?
+\end{enumerate}
+
+The paper makes six contributions: (i) a Brownian-motion model of a maneuvering UAV approaching a
+sensor-defended site, governed by two dimensionless numbers, with a finite-difference solver and
+Monte Carlo simulators validated by 66 automated checks; (ii) a regime map of where randomness
+helps or hurts the UAV, tested at equal travel time and across layouts; (iii) for six sensors,
+evidence that the best layout is a ring whose radius grows with randomness, including proofs that
+the UAV's best entry point lies midway between sensors and that the best ring is a stationary point
+of the full layout problem, a global certificate for four sensors in the straight-line limit, a
+lower bound for every layout, searches from 108 starting layouts that all end at the ring, and a
+robust ring for mixed traffic; (iv) a Markov model of sensor downtime with a rule for spare
+sensors; (v) a test of the Brownian approximation against correlated maneuvers, which bounds its
+range of validity by the length of the UAV's straight legs; and (vi) a translation into physical
+units, with maneuver statistics measured in 12 public flight logs, that yields design rules. Section~\ref{sec:related} reviews related work,
+Sections~\ref{sec:model} and~\ref{sec:methods} give the model and methods,
+Sections~\ref{sec:randomness}--\ref{sec:memory} answer Q1--Q5, Section~\ref{sec:realworld}
+interprets the results in physical units, and Sections~\ref{sec:discussion}
+and~\ref{sec:conclusion} discuss and conclude.

@@ -17,11 +17,17 @@ with
     lam0  peak detection hazard (1/s) = 1 / (mean time to a detection good enough to act on
           while the drone sits at a sensor's center)
 
-Sourced inputs: drone speeds (DJI Mavic 3 Pro, 21 m/s max; Switchblade 300/600 cruise
-101/113 km/h; Shahed-136 about 185 km/h) and sensor ranges (small-drone radars 1-3 km,
-DSIAC; Kongsberg DR100: 2 km tracking for a 0.5 m^2 target; acoustic arrays about 60 m,
-Ghouli 2026). Assumed inputs, marked in the table: lam0 (time to an actionable detection)
-and the maneuver statistics (sigma_v, tau), for which no published values exist.
+Sourced inputs: UAV speeds (DJI Mavic 3 Pro, 21 m/s max) and sensor ranges, each halved
+to give rho: small-UAV radars track out to 1-3 km (DSIAC) and the Kongsberg DR100 tracks a
+0.5 m^2 target at 2 km (rho = 1000 m); a wide-area EO/IR imager can assess a 0.5 m UAS at
+about 750 m (Birch and Woo 2017, Sandia SAND2017-0921; rho = 375 m); a MEMS acoustic array
+detects a small quadcopter out to about 60 m (Ghouli 2026; rho = 30 m).
+Measured inputs: the maneuver statistics (sigma_v, tau) come from public PX4 flight logs
+(results/flight_persistence_px4.csv, experiments/flight_logs/), rounded to two figures:
+'direct' uses the medians of the nine pilot-flown flights (sigma_v 1.0 m/s, tau 3.2 s),
+'weaving' the most agile pilot-flown flight (6.4 m/s, 4.5 s) and 'searching' the survey
+flight with the longest legs (6.9 m/s, 16 s). Assumed input, marked in the table: lam0 (time
+to an actionable detection), for which no published values exist.
 
 For each scenario the script reports Pe and Da; the best ring radius in meters; the drone's
 best chance against it; the chance a straight-line planner's ring would allow; the drone's
@@ -52,17 +58,16 @@ from cdd import Scenario, ring_sensors, solve  # noqa: E402
 
 K, D_RHO, R_RHO = 6, 2.0, 6.5           # response line at 2 rho, area edge at 6.5 rho
 
-# name, drone, sensor, v (m/s), rho (m), sigma_v (m/s), tau (s), time to actionable detection (s)
+# name, UAV flight, sensor, v (m/s), rho (m), sigma_v (m/s), tau (s), time to actionable detection (s)
+DIRECT, WEAVING, SEARCHING = (1.0, 3.2), (6.4, 4.5), (6.9, 16.0)     # measured (PX4 logs)
 SCENARIOS = [
-    ("A1", "quadcopter, direct approach", "short-range radar, open terrain", 15, 1000, 4, 4, 5),
-    ("A2", "quadcopter, direct approach", "short-range radar, heavy clutter", 15, 1000, 4, 4, 60),
-    ("A3", "quadcopter, evasive weaving", "short-range radar, heavy clutter", 10, 1000, 10, 15, 60),
-    ("B1", "loitering munition (Switchblade-class)", "short-range radar, RF-cued classification", 28, 1000, 3, 3, 20),
-    ("C1", "one-way attack drone (Shahed-class)", "long-range radar", 50, 3000, 3, 3, 20),
-    ("D1", "quadcopter, slow evasive approach", "EO/IR camera network", 8, 300, 8, 10, 10),
-    ("D2", "quadcopter, searching/loitering", "EO/IR camera network", 3, 300, 8, 20, 10),
-    ("E1", "quadcopter, searching/loitering", "acoustic array", 3, 60, 8, 20, 2),
-    ("E2", "quadcopter, slow evasive approach", "acoustic array", 8, 60, 8, 10, 2),
+    ("A1", "quadcopter, direct approach", "short-range radar, open terrain", 15, 1000, *DIRECT, 5),
+    ("A2", "quadcopter, direct approach", "short-range radar, heavy clutter", 15, 1000, *DIRECT, 60),
+    ("A3", "quadcopter, weaving", "short-range radar, heavy clutter", 10, 1000, *WEAVING, 60),
+    ("D1", "quadcopter, slow weaving", "EO/IR camera network", 8, 375, *WEAVING, 10),
+    ("D2", "quadcopter, searching", "EO/IR camera network", 3, 375, *SEARCHING, 10),
+    ("E1", "quadcopter, searching", "acoustic array", 3, 30, *SEARCHING, 2),
+    ("E2", "quadcopter, slow weaving", "acoustic array", 8, 30, *WEAVING, 2),
 ]
 
 
@@ -127,7 +132,7 @@ def main():
         T_dimless = mean_flight_time(1.0 / pe)
         T = T_dimless * rho / v
         rows.append({"id": sid, "drone": drone, "sensor": sensor, "closing_speed_m_s": v,
-                     "footprint_rho_m": rho, "sigma_v_m_s (assumed)": sv, "tau_s (assumed)": tau,
+                     "footprint_rho_m": rho, "sigma_v_m_s (measured)": sv, "tau_s (measured)": tau,
                      "time_to_detection_s (assumed)": t_det, "D_m2_s": D, "Pe": pe, "Da": da,
                      "response_line_m": D_RHO * rho, "area_edge_m": R_RHO * rho,
                      "best_ring_radius_m": a * rho, "straight_line_ring_radius_m": A_STRAIGHT * rho,
@@ -147,8 +152,8 @@ def main():
 
     lines = ["# Real-world scenarios mapped onto the model", "",
              "Six sensors on a ring; response line at 2 footprints (2ρ), area edge at 6.5ρ. "
-             "Assumed inputs (time to an actionable detection, maneuver spread σ_v and "
-             "correlation time τ) are illustrative; speeds and ranges are sourced.", "",
+             "The time to an actionable detection is assumed; speeds and ranges are sourced and "
+             "the maneuver statistics (σ_v, τ) are measured from PX4 flight logs.", "",
              "| ID | Drone | Sensor | v (m/s) | ρ (m) | Pe | Da | Best ring (m) | Straight-line ring (m) | "
              "Drone's chance | With straight-line ring | Flight time (s) | Long outage if > (s) | "
              "Brief if < (s) |",

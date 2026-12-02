@@ -1,0 +1,39 @@
+log_id,browse_list,listed_duration_s,listed_modes,file_MB,head_gps_3d,nav_30,gps3d_30,speed_30,landed_30,xy_valid_30,nav_50,gps3d_50,speed_50,landed_50,xy_valid_50,nav_70,gps3d_70,speed_70,landed_70,xy_valid_70,decision,reason
+5d66d872-716e-4e3f-ac38-d71454dc76e3,pilot,578,Position,65.1,0.0,,,,,,,,,,,,,,,,excluded,"no GPS fix (whole file read: 0% 3D fix, 0.2 m horizontal extent)"
+81d3ed73-4f9c-4c1f-9def-c077299d0a6a,pilot,733,Position,31.5,1.0,2,1,0.41,0,1,2,1,0.99,0,1,2,1,0.11,0,1,analyzed,
+368994f7-4b90-4900-84b5-a0ae33d84dd5,pilot,577,"Altitude, Position, Loiter, Return to Land, Descend, Offboard, Takeoff",96.8,1.0,"1,14",1,4.93,0,0.71,1,1,7.59,0,1,1,1,6.2,0,1,not read,beyond download budget (smallest qualifying files read first)
+7807cc7f-df51-4fdb-a026-ddebf1874c42,pilot,511,"Manual, Altitude, Position, Offboard",57.1,1.0,0,1,1.68,0,1,0,1,,0,0,1,1,,0,0,excluded,no valid position estimate in 2 of 3 samples
+2e22a8fb-e84c-4e71-acee-5cf24d7a1181,pilot,534,"Manual, Position",272.7,,2,,0.03,0,1,2,,0.03,,1,2,,0.03,,1,excluded,no GPS
+60e80f20-2d79-4fa2-8381-8834f597dd33,pilot,446,"Manual, Position",229.4,0.0,2,0,0.04,0,1,2,0,0.04,0,1,2,0,0.06,0,1,excluded,no GPS fix
+cd9125e3-c257-4964-878c-e6c40363a9a2,pilot,482,"Altitude, Position, Stabilized",22.6,1.0,2,1,0.15,0,1,2,1,0.08,0,1,2,1,0.1,0,1,excluded,hover only (all samples below 0.3 m/s)
+5675c92e-151c-407e-ad0f-51d3ea14bceb,pilot,503,"Altitude, Position, Stabilized",38.2,0.97,2,1,0.04,0,1,2,1,3.72,0,1,2,1,0.05,0,1,analyzed,
+5e3ce6b3-a845-4b7d-b0f0-cd2a8eda2ef8,pilot,652,Position,22.9,1.0,2,1,0.08,0,1,2,1,0.06,0,1,2,1,0.05,0,1,excluded,hover only (all samples below 0.3 m/s)
+77e02018-8d3c-41db-b0ab-8f82e876fdeb,pilot,642,"Land, Position, Offboard",32.8,1.0,14,1,0.5,0,1,14,1,0.08,0,1,14,1,0.51,0,1,excluded,offboard (companion-computer) control
+8eddd2da-1c58-496b-95a9-f679ebfd1bdf,pilot,364,"Manual, Altitude, Position, Stabilized",17.1,,2,,0.0,1,1,2,,0.02,0,1,2,,0.01,1,1,excluded,no GPS
+6d894466-a37a-454e-b830-a684c59d4ba4,pilot,669,"Manual, Altitude, Position",34.8,,0,,,1,0,2,,0.0,1,1,2,,0.0,1,1,excluded,no GPS; landed
+12e39366-adb8-4563-8f48-4618372d88ef,pilot,831,Position,39.1,1.0,2,1,0.23,0,1,2,1,1.15,0,1,2,1,0.55,0,1,analyzed,
+2ac78c61-0f84-4952-b45f-f1344a8e6337,pilot,553,"Altitude, Position, Loiter, Stabilized",23.8,,1,,,0,0,1,,,0,0,1,,,0,0,excluded,no GPS; no position estimate
+cefcca48-9440-4242-bb42-0c89e2c01c5f,pilot,1047,"Position, Stabilized",111.0,,15,0,,1,0,15,1,0.07,1,1,2,1,0.09,1,1,excluded,landed in all samples
+f942b982-da6e-4ec9-b807-127dd0826287,pilot,732,"Altitude, Position, Loiter",67.0,,2,,0.02,0,1,2,,0.03,0,1,2,,0.02,0,1,excluded,no GPS
+36a9221d-b40b-40ef-ad63-d351249c7a4a,pilot,394,"Position, Return to Land",41.5,1.0,2,1,0.01,0,1,2,1,4.14,0,1,5,1,4.84,0,1,analyzed,
+c1b86702-e936-41ce-82c2-55fba3b4f5cd,pilot,608,"Manual, Altitude, Position, Offboard",31.1,0.0,14,0,0.07,0,1,14,0,0.12,0,1,2,0,0.08,0,1,excluded,no GPS fix
+12abd5d6-521a-43ca-a3c4-323c4543617c,pilot,382,"Position (Slow), Stabilized",20.6,1.0,15,1,1.18,0,1,15,1,2.19,0,1,15,1,0.62,0,1,analyzed,
+22ff7671-f005-4527-b818-1a9924547c97,pilot,463,"Position (Slow), Stabilized",25.0,1.0,6,1,0.02,0,1,15,1,0.74,0,1,15,1,1.84,0,1,analyzed,
+3878446e-a0c5-4b3b-b746-4a3e57d05f3b,pilot,1099,Position,112.3,,2,,0.05,0,1,2,,0.02,0,1,2,,0.25,0,1,excluded,no GPS
+bbb6cbf8-48e0-41cc-8f78-a6b5579a95dc,pilot,496,"Position, Land",23.7,1.0,2,1,0.04,0,1,2,1,0.04,0,1,2,1,0.04,0,1,excluded,hover only; same file as 9ef9d62a
+9ef9d62a-7685-4cf7-9b7c-a126590722c7,pilot,484,Position,23.7,1.0,2,1,0.04,0,1,2,1,0.04,0,1,2,1,0.04,0,1,excluded,hover only; same file as bbb6cbf8
+96324dd4-1df7-4e81-ab16-654fd706b957,pilot,1071,Position,39.8,1.0,2,1,0.07,0,1,2,1,0.14,0,1,2,1,0.09,0,1,excluded,hover only (all samples below 0.3 m/s)
+5b3d962b-67a8-4855-9e4c-282acb1552c6,mission,600,"Land, Mission, Loiter, Offboard",33.3,1.0,3,1,11.91,0,1,14,1,0.02,0,1,3,1,10.84,0,1,analyzed,
+8fa0a99c-bbe1-48ba-9d41-a650cccdcca3,mission,593,"Land, Mission, Loiter, Offboard",33.0,1.0,3,1,12.02,0,1,14,1,0.03,0,1,3,1,11.51,0,1,excluded,"apparent repeat of the 5b3d962b mission (same hardware, modes, duration, speeds)"
+40122d25-bd9b-4bfd-8500-28915c540497,mission,760,"Mission, Loiter, Return to Land",289.8,1.0,3,1,9.94,0,1,3,1,9.92,0,1,3,1,9.98,,1,not read,beyond download budget; same file as a34eda1e
+a34eda1e-5346-459d-9508-052a2e25283f,mission,760,"Mission, Loiter, Return to Land",289.8,1.0,3,1,9.94,0,1,3,1,9.92,0,1,3,1,9.98,,1,excluded,same file as 40122d25
+d390582a-660f-408a-9983-677b42569621,mission,378,"Manual, Altitude, Position, Mission",14.4,1.0,3,1,3.5,0,1,3,1,12.18,0,1,3,1,3.12,0,1,analyzed,
+d2176c30-5131-46a6-83b0-d24e245db7fe,mission,637,"Manual, Altitude, Position, Mission",24.4,1.0,2,1,6.03,0,1,2,1,0.03,0,1,3,1,15.32,0,1,analyzed,
+21ec9c7c-fdc3-4444-a386-25499f3ad056,mission,701,"Position, Mission, Loiter, Return to Land",33.5,1.0,3,1,4.96,0,1,3,1,4.95,0,1,3,1,4.99,0,1,analyzed,
+dc0c2160-54ed-4df6-abcb-3f50268d7fb8,mission,1142,"Position, Mission, Return to Land",61.8,1.0,3,1,10.58,0,1,3,1,10.59,0,1,3,1,7.57,0,1,not read,beyond download budget (smallest qualifying files read first)
+a4353254-cc16-4b99-8f14-9636bacaf176,mission,864,"Position, Mission, Return to Land",46.7,0.89,3,1,5.83,0,1,3,1,10.76,0,1,3,1,10.63,0,1,not read,beyond download budget (smallest qualifying files read first)
+be0c7ba0-9f01-48f6-9587-5af4ff8162ab,mission,398,"Mission, Stabilized",21.7,1.0,15,1,1.15,0,1,15,1,0.61,0,1,15,1,1.03,0,1,analyzed,
+c976ab62-2e13-4529-82bf-e28bc17cb246,mission,523,"Position, Mission, Return to Land",64.8,1.0,3,1,1.98,0,1,3,1,1.92,0,1,3,1,1.99,0,1,not read,beyond download budget (smallest qualifying files read first)
+66448f6f-d147-4d3d-b5d7-ab37d6a5dd69,mission,524,"Position, Mission, Return to Land",65.0,1.0,3,1,2.05,0,1,3,1,2.15,0,1,3,1,2.01,0,1,not read,beyond download budget (smallest qualifying files read first)
+74756be1-c815-473f-985d-e240ecf7621b,mission,875,"Position, Mission, Loiter",154.8,0.0,3,0,0.47,0,1,3,0,0.01,0,1,3,0,0.43,0,1,excluded,no GPS fix
+370a0ec5-9f6a-44a8-8ab7-3c6c59d3aa90,mission,741,"Mission, Return to Land",28.9,1.0,3,1,1.21,0,1,3,1,0.54,0,1,3,1,0.53,0,1,analyzed,

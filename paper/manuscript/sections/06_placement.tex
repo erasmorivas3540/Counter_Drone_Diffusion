@@ -1,17 +1,158 @@
 \section{Where Should the Sensors Go?}\label{sec:placement}
-% Page budget: ~6 pages. Sources: results/q3_best_ring.csv, q3_sensitivity.csv,
-% q3_layout_comparison.md, q3_adjoint_best.csv, bnb_K4_*.json; paper/theory_section.tex
-% (existing draft, to be merged here).
+
+From here on, arrival means reaching the response line ($r_0=d$), the outer edge sits a fixed depth
+beyond it ($R=d+4.5$), and $\Da=1$ unless stated otherwise. Sensors may sit anywhere from radius
+0.3 to radius $R-0.5$, and the defender minimizes the UAV's best chance $F(s)$.
+
 \subsection{The Best Ring and the Cost of Straight-Line Planning}
-\placeholder{Best ring radius by drone type and K; cost of the straight-line choice; response distance.}
-\placeholder{FIGURE: figures/q3\_best\_ring.png (grayscale).}
-\placeholder{Sensitivity to footprint and rate errors: results/q3\_sensitivity.csv.}
-\subsection{Is the Ring Optimal? Numerical Evidence}
-\placeholder{Structured families, adjoint gradient (108 runs), seeded DE, multi-start Powell; comparison table.}
-\placeholder{TABLE: results/q3\_layout\_comparison.md (condensed).}
-\placeholder{FIGURE: figures/q3\_adjoint\_search.png (grayscale).}
-\subsection{Theory}
-\placeholder{Midpoint theorem; Clarke stationarity; straight-line results; local optimality (to re-verify);
-K = 4 branch-and-bound certificate; best radius vs randomness; lower bound (floor). Source:
-paper/theory\_section.tex.}
-\placeholder{TABLE: best ring radius vs D (PDE vs asymptotics).}
+We first restrict the layout to a regular ring of $K$ sensors and search over its radius, for $K=3$
+to $8$, response distances $d=1$, 2, and 3, and the three UAV types; the same search with
+$\sigma=0$ gives the ring a planner would choose by assuming straight-line flight
+(Figure~\ref{fig:bestring}). The best radius grows with the UAV's randomness, and with $K$ and $d$.
+For $d=2$ and six sensors it is 4.03 against wandering UAVs (best chance 0.444), 3.25 against mixed
+UAVs (0.310), and 2.60 against directed UAVs (0.271), while the straight-line plan puts the ring at
+2.45. A straight-line UAV is exposed only along its ray, so the defender should close the gaps where
+the rays converge, near the response line; a wandering UAV spends most of its time far out, where a
+wider ring sees it for longer.
+
+Planning for straight-line flight is costly against random UAVs. With $d=2$ and six sensors, the
+straight-line ring raises a wandering UAV's best chance from 0.444 to 0.581 and a mixed UAV's from
+0.310 to 0.363, while a directed UAV gains only 0.002; across all $K$ and $d$ the cost is 0.09 to
+0.17 against wandering UAVs, 0.02 to 0.09 against mixed UAVs, and at most 0.004 against directed
+ones. The radius is robust to errors in sensor performance: if the true footprint or detection rate
+differs by $\pm25\%$ from the planning values, the planned ring gives the UAV at most 0.009 more
+chance than the ring planned with the true values (0.007 for six sensors).
+
+\begin{figure}[tbp]\centering\floatspacing
+\includegraphics[width=0.82\textwidth]{fig06_best_ring.pdf}
+\caption{Top: best ring radius against the number of sensors for each UAV type and for a planner who
+assumes straight-line flight ($\times$); the gray line marks the response distance. Bottom: cost of
+the straight-line plan, the extra chance it gives each UAV type over its best ring. $\Da=1$.}
+\label{fig:bestring}
+\end{figure}
+
+\subsection{When Some UAVs Fly Straight}\label{sec:mix}
+A defender rarely knows how the next UAV will fly. Suppose that a share $f$ of the UAVs fly
+straight, with no random part, and the rest are of one Brownian type, each entering at its own best
+point. The share detected before the response line is
+$P_d=f\,(1-u^{\rm straight})+(1-f)\,(1-u^{\rm Brownian})$, and the best ring maximizes it
+(Table~\ref{tab:mix} gives each type's $P_d=1-F$ at each type's best ring). As $f$ grows from 0 to 1
+the best ring moves smoothly from the Brownian type's ring to the straight-line ring. For an even
+split of straight-line and mixed UAVs it sits at 2.78, where 72\% of the straight-line UAVs and 67\%
+of the mixed ones are detected, against 73\% and 69\% at their own best rings; for an even split with
+wandering UAVs it sits at 2.96 (70\% and 49\%, against 73\% and 56\%). When the mix is unknown, a
+robust choice is the ring that minimizes the largest shortfall of any type from its own best ring
+(minimax regret). For the four types that ring has radius 3.09, and no type's detection probability
+falls more than 0.0475 below what its own best ring achieves, whereas the straight-line ring falls 0.14 short against
+wandering UAVs and the wandering ring 0.27 short against straight-line ones. If UAVs enter at random
+points instead, the same rule gives a ring of radius 3.53 and a largest shortfall of 0.026.
+
+\begin{table}[tbp]\centering\floatspacing\small
+\caption{Probability that each UAV type is detected before the response line, $P_d=1-F$, when it
+enters at its best point, for six sensors on rings planned for each type and on the minimax-regret
+ring ($d=2$, $\Da=1$). Bold entries are each type's best.}\label{tab:mix}
+\begin{tabular}{@{}lccccc@{}}\toprule
+Ring planned for & Radius & Straight-line & Directed & Mixed & Wandering\\\midrule
+straight-line UAVs & 2.45 & \textbf{0.729} & 0.727 & 0.637 & 0.418\\
+directed UAVs & 2.60 & 0.726 & \textbf{0.729} & 0.655 & 0.443\\
+mixed UAVs & 3.25 & 0.653 & 0.683 & \textbf{0.690} & 0.524\\
+wandering UAVs & 4.03 & 0.459 & 0.519 & 0.646 & \textbf{0.556}\\
+minimax regret & 3.09 & 0.681 & 0.703 & 0.688 & 0.509\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Is the Ring Optimal? Numerical Evidence}\label{sec:ringopt}
+We next searched over free positions of six sensors ($d=2$, twelve coordinates). Searches use the
+coarse grid, final layouts are re-scored on the fine grid, and a difference below the coarse grid's
+error, $5\times10^{-4}$, counts as a tie. Powell's method started from the best ring ties it.
+Structured families (three sensors on each of two rings with a relative turn, a zigzag of
+alternating radii, five on a ring plus one elsewhere, or four on a ring plus two) either collapse
+to the ring or are worse by 0.08 to 0.20, and an evolutionary search seeded with the ring and the
+family optima never improved on its seeds. Derivative-free searches from random layouts did badly:
+unseeded differential evolution followed by Powell's method stopped 0.05 to 0.19 above the ring, and
+the best of 20 runs of Powell's method from random layouts 0.07 to 0.38 above it. The objective is a
+maximum over entry points, with kinks wherever the best entry point jumps, and derivative-free
+methods stall on them.
+
+Gradient descent with exact gradients worked. We replace the maximum over the $n$ edge points by the
+soft maximum $J_\beta=\beta^{-1}\log\big(n^{-1}\sum_je^{\beta u_j}\big)$, which lies within
+$\log(n)/\beta$ of the true maximum, and differentiate the discrete system $A(s)u=b$ with
+$A=A_0-\operatorname{diag}(\kappa_s)$. Because the sensors enter only through the diagonal, one
+adjoint solve, $A^{\top}\lambda=\partial J_\beta/\partial u$, gives the gradient for every sensor
+coordinate, $\partial J_\beta/\partial s=\sum_i\lambda_iu_i\,\partial\kappa_i/\partial s$. We
+minimize $J_\beta$ with L-BFGS-B, raising $\beta$ in stages from 30 to 3000, from 36 starts per UAV
+type: the best ring, a perturbed ring, the four family optima, and 30 random layouts. All 108 runs
+ended at a regular hexagon, with angles $60^\circ$ apart and radii within 0.03 of each other, and
+every one ties the best ring.
+
+\subsection{Theory}\label{sec:theory}
+Proofs and further results are in Appendix~\ref{app:proofs}. Lengths are in footprint scales and
+$v=1$, so $D=1/\Pe$ and $\kappa_s(x)=\Da\sum_je^{-|x-s_j|^2/2}$. A regular ring of radius $a$ is
+$s_j=a\,e^{2\pi ij/K}$, with value $F_{\rm ring}(a)$ and best radius $a^*$. A minimizer of $F$
+exists and has every sensor within the outer edge (Proposition~\ref{prop:basic}).
+
+\begin{theorem}[The UAV's best entry point]\label{thm:midpoint}
+For every $D>0$ and every ring radius $a>0$, $u$ on the outer edge is strictly increasing in the
+angle $\theta$ on $(0,\pi/K)$. Hence $F_{\rm ring}(a)=u(R,\pi/K)$: the UAV's best entry point is
+always midway between two neighboring sensors.
+\end{theorem}
+
+This is not obvious for a Brownian UAV, which leaves its entry ray; it follows from the ring's
+coverage being thinnest midway between sensors at every distance (Lemma~\ref{lem:midpoint}) and the
+maximum principle applied to $\partial_\theta u$.
+
+\begin{proposition}[The best ring is a stationary point of the full problem]\label{prop:clarke}
+If $a>0$ is a local minimizer of $F_{\rm ring}$, then the ring of radius $a$ is Clarke-stationary
+for $F$ over all layouts in $(\R^2)^K$: $0\in\partial^CF(s(a))$.
+\end{proposition}
+
+By symmetry the only direction that matters at a ring is uniform scaling, which the best radius has
+already zeroed; no first-order move helps, although a better layout elsewhere is not excluded.
+
+In the straight-line limit $D\to0$, minimizing $F$ becomes maximizing the worst-ray exposure
+$V(s)=\min_\theta I_s(\theta)$; the ring's exposure then has an exact Bessel series, and for our
+geometry the optimum never collapses to the center (Propositions~\ref{prop:ringexposure}
+and~\ref{prop:straight}). The best six-sensor straight-line ring has radius 2.4528. All 45
+constrained searches in this limit, 40 from random layouts, ended at it, all 800 random perturbations
+of it lowered $V$, and the single ring beats a ring with a central sensor for $K=3$, 5, 7, and 9,
+unlike the trap problem of \citet{KolokolnikovTitcombeWard2005}. For four sensors the problem can be
+solved globally.
+% [TODO] An interval-arithmetic certificate of strict local optimality of the K = 6 hexagon was
+% produced outside this repository; re-run it from published code before stating it as proved.
+
+\begin{proposition}[Global certificate for four sensors]\label{prop:bnb}
+For $K=4$, $d=2$, $R=6.5$ in the straight-line limit, no layout has $V(s)>M_4(a^*)+\varepsilon$,
+where $M_4(a^*)=0.522161$ is the best ring's exposure (at $a^*=1.822662$, with $\Da=1$) and
+$\varepsilon=2\times10^{-4}$, or 0.04\% of the optimum.
+\end{proposition}
+
+The certificate comes from a branch and bound that processed $3.2\times10^6$ boxes in 56 minutes on
+one core (Appendix~\ref{app:bnb}); it did not finish for six sensors. Both ends of the randomness scale can also be analyzed (Proposition~\ref{prop:radius}). For nearly
+straight UAVs the best radius grows linearly, $a^*(D)\approx2.453+3.317D$, and for strongly
+wandering UAVs it tends to $4.96$. The PDE's best radius rises steadily between these limits and
+matches both predictions at their ends: 2.471, 2.487, 2.517, and 2.599 at $D=0.005$, 0.01, 0.02,
+and 0.05, against the predicted 2.469, 2.486, 2.519, and 2.619, and 3.25, 4.03, 4.67, and 4.89 at
+$D=0.5$, 2, 8, and 32. Finally, averaging the detection field over rotations gives a floor that no
+layout can beat.
+
+
+\begin{proposition}[Rotational-average floor]\label{prop:floor}
+For every layout, $F(s)\ge u_{\bar\kappa_s}(R)$, where
+$\bar\kappa_s(r)=\Da\sum_je^{-(r^2+|s_j|^2)/2}I_0(r|s_j|)$ is $\kappa_s$ averaged over rotations and
+$I_0$ is the modified Bessel function. Hence $F^*\ge\min_{a_1,\dots,a_K\ge0}u_{\bar\kappa(a)}(R)$, a
+problem with radial symmetry. If $R\le\sqrt2$, the bound is attained by stacking every sensor at the
+center.
+\end{proposition}
+
+
+For six sensors ($d=2$, $\Da=1$) the floor is 0.410, 0.268, and 0.199 for wandering, mixed, and
+directed UAVs, against 0.444, 0.310, and 0.271 at the best ring, so no layout can improve on the
+ring by more than 0.034 to 0.072. The proofs and searches support the following statement, which we
+leave open.
+
+\begin{conjecture}\label{conj:ring}
+For $d=2$, $R=6.5$, $\Da=1$, and $K=6$, every minimizer of $F$ is a regular ring, for every $D>0$.
+\end{conjecture}
+
+It cannot hold for every geometry: small areas are best defended by stacking every sensor at the
+center (Propositions~\ref{prop:straight} and~\ref{prop:floor}).

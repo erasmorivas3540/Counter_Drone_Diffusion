@@ -1,7 +1,33 @@
 % MOR requires a statement of the article's major contribution, uploaded as a separate document.
 \documentclass[12pt]{article}
 \usepackage[margin=1in]{geometry}
+\usepackage{setspace}\onehalfspacing
 \begin{document}
 \section*{Statement of Contribution}
-\noindent\fbox{\parbox{0.95\linewidth}{\small\ttfamily [Major contribution(s) of the article: one short paragraph.]}}
+\noindent Counter-UAS sensor layouts are usually evaluated against a UAV that flies straight at
+the site or against one that knows every sensor's position. This article studies the realistic
+case in between: a UAV whose motion is Brownian motion with drift toward the site, detected by
+sensors whose detection rate falls off with distance. It computes the UAV's chance of arriving
+undetected from a Feynman--Kac equation, validated against exact solutions and Monte Carlo
+simulation, and shows that two dimensionless numbers, a P\'eclet number for how directed the UAV
+is and a detection number for sensor strength, decide whether random maneuvering helps the UAV.
+For placement, it shows that the best layout of six sensors found by extensive search is a
+regular ring whose radius grows with the UAV's randomness, proves that the UAV's best entry
+point is always midway between sensors and that the best ring is a stationary point of the full
+layout problem, certifies the ring globally for four sensors in the straight-line limit, and gives
+a single ring that serves traffic mixing straight-line and random UAVs. It shows that sensor
+outages matter through their duration and visibility and gives a simple rule for spare sensors.
+Finally, it tests the Brownian description against correlated maneuvers with the same long-run
+spread: memory makes the UAV easier to detect, so the Brownian model errs on the side of the UAV,
+and its layouts hold while the UAV's straight legs are short compared with a sensor's footprint.
+Measured in twelve public flight logs, the straight legs of real rotorcraft are 1 to 8~m when
+pilot-flown (28~m in an aggressive flight) and 29 to 109~m on waypoint missions. In physical units,
+radar therefore faces effectively straight-line UAVs and camera networks Brownian ones, which call
+for wider rings, while short-range acoustic arrays facing agile or searching UAVs should be planned
+nearly as for straight-line flight.
+
+\bigskip
+\noindent\textbf{Military OR application areas:} Homeland Security and Defense; Unmanned Systems.\\
+\textbf{OR methods:} Stochastic Processes; Simulation; Nonlinear Programming.
+% [TODO] Confirm both against Table 1 of the current MOR editorial policy.
 \end{document}

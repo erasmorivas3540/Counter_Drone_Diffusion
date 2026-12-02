@@ -1,11 +1,176 @@
 \section{Real-World Interpretation}\label{sec:realworld}
-% Page budget: ~3 pages. Sources: results/real_world_mapping.md, real_world_sensitivity.md;
-% sources listed in experiments/real_world_mapping.py.
-\subsection{From Physical Units to Pe and Da}
-\placeholder{Mapping v, rho, D (OU maneuver model), lam0 to Pe and Da; sourced vs assumed inputs.}
+
+\subsection{From Physical Units to the Model's Numbers}
+Five physical inputs set the model's numbers: the net closing speed $v$, which is not the airspeed;
+the footprint scale $\rho$, half a sensor's quoted tracking range; the maneuver spread $\sigma_v$ and
+correlation time $\tau_c$, which give $D=\sigma_v^2\tau_c$ and $\ell=\sigma_v\tau_c$; and the peak
+detection rate $\lambda_0=1/t_{\rm det}$, where $t_{\rm det}$ is the mean time to an actionable
+detection at a sensor's center. Small quadcopters fly at up to about 21~m/s \citep{DJIMavic3Pro}.
+Radars for small UAVs track out to 1--3~km \citep{DSIACsUAS}, and one commercial radar tracks a
+$0.5\,\text{m}^2$ target at 2~km \citep{KongsbergDR100}, so $\rho=1000$~m for radar. A wide-area
+EO/IR imager is estimated to detect a 0.5~m UAV at about 1{,}750~m and to assess it, the step that
+makes a detection actionable, at about 750~m \citep{BirchWoo2017}, so $\rho=375$~m for cameras;
+and an array of MEMS microphones detects a small quadcopter out to about 60~m \citep{Ghouli2026}, so
+$\rho=30$~m for acoustic arrays. The maneuver statistics are measured from flight logs
+(Section~\ref{sec:flightlogs}); only the detection times are assumed, because we found no published
+values. The geometry is that of Section~\ref{sec:placement}: six sensors on a ring, a response line
+at $2\rho$, and an outer edge at $6.5\rho$. Each scenario is evaluated with the Brownian model (the
+PDE, or the straight-line closed form when $\Pe>50$) and with the correlated-maneuver model.
+
+\subsection{Maneuver Statistics from Flight Logs}\label{sec:flightlogs}
+We measured $\sigma_v$, $\tau_c$, and $\ell$ in flight logs of the PX4 autopilot
+\citep{MeierEtAl2015}, which users share in a public database under a CC~BY~4.0 license
+\citep{PX4FlightReview}. Of 38 recent logs of flights lasting 6 to 19 minutes in pilot-controlled or
+mission modes, we analyzed 12 that were flown outdoors with a satellite fix and moved; the others
+were indoor or bench runs, hovered in every sample we checked, were flown by a companion computer,
+repeated another log, or exceeded our download budget (the repository lists all 38 with the
+reason). In each flight
+we kept the estimated horizontal velocity while the vehicle was airborne with a valid position,
+resampled it every 0.2~s, cut it into segments of at least 60~s flown in one class of
+modes---pilot-flown (manual, altitude, position, or stabilized) or mission---and removed each
+segment's mean velocity, its net drift. From the remaining maneuver velocity $\mathbf u$ we computed
+$\sigma_v^2=\langle|\mathbf u|^2\rangle/2$, $\tau_c$ as the integral of its autocorrelation up to the
+first zero, and $\ell=\sigma_v\tau_c$; for an Ornstein--Uhlenbeck maneuver velocity these are the
+parameters of \eqref{eq:ouv}.
+
+\begin{table}[tbp]\centering\floatspacing\small
+\caption{Maneuver statistics of 12 PX4 flights: segments flown by a pilot or on a mission, with their
+total duration, maneuver spread, correlation time, persistence length, long-run spread, and median
+and 90th-percentile horizontal speed. Logs are named by the first characters of their public
+identifiers.}\label{tab:flightlogs}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrrr@{}}\toprule
+Log & Mode & Time (s) & $\sigma_v$ (m/s) & $\tau_c$ (s) & $\ell$ (m) & $D$ (m$^2$/s) & Speed (m/s)\\\midrule
+81d3ed73 & pilot & 727 & 0.78 & 1.3 & 1.0 & 0.8 & 0.1 / 2.0\\
+be0c7ba0 & pilot & 310 & 0.62 & 2.8 & 1.7 & 1.1 & 0.7 / 1.3\\
+12abd5d6 & pilot & 379 & 1.01 & 2.0 & 2.0 & 2.1 & 0.9 / 2.3\\
+12e39366 & pilot & 823 & 0.62 & 3.4 & 2.1 & 1.3 & 0.1 / 1.5\\
+22ff7671 & pilot & 456 & 0.96 & 2.2 & 2.2 & 2.1 & 1.1 / 2.2\\
+d390582a & pilot & 85 & 1.11 & 3.2 & 3.5 & 3.9 & 0.5 / 3.8\\
+5675c92e & pilot & 407 & 1.01 & 6.2 & 6.3 & 6.3 & 0.1 / 1.9\\
+36a9221d & pilot & 259 & 1.76 & 4.6 & 8.2 & 14 & 0.1 / 5.2\\
+d2176c30 & pilot & 182 & 6.36 & 4.5 & 28.3 & 180 & 0.4 / 15.5\\\midrule
+be0c7ba0 & mission & 83 & 1.91 & 2.8 & 5.3 & 10 & 1.0 / 4.9\\
+21ec9c7c & mission & 598 & 3.02 & 9.7 & 29.2 & 88 & 4.9 / 5.0\\
+370a0ec5 & mission & 643 & 2.55 & 14.4 & 36.7 & 94 & 3.5 / 5.0\\
+d390582a & mission & 207 & 6.86 & 7.5 & 51.7 & 354 & 7.9 / 15.5\\
+d2176c30 & mission & 194 & 7.05 & 7.5 & 52.7 & 372 & 8.3 / 15.7\\
+5b3d962b & mission & 480 & 6.90 & 15.8 & 109.1 & 752 & 11.2 / 11.9\\\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:flightlogs} gives the results. Pilot-flown rotorcraft forget their direction within
+seconds: across nine flights (60~min) $\tau_c$ is 1.3 to 6.2~s, and in eight of them $\sigma_v$ is
+0.6 to 1.8~m/s, so the straight legs are 1 to 8~m long (median 2.1~m). The ninth, an aggressive
+flight with a 90th-percentile speed of 15.5~m/s, has $\sigma_v=6.4$~m/s, $\tau_c=4.5$~s, and
+$\ell=28$~m. Flight between mission waypoints keeps its direction longer: in five of six flights
+$\tau_c$ is 7.5 to 16~s and $\ell$ is 29 to 109~m. None of these UAVs was evading a sensor, so the
+logs show how small rotorcraft are flown rather than how an evader would fly. The scenarios use the
+median pilot-flown statistics for a direct approach ($\sigma_v=1.0$~m/s, $\tau_c=3.2$~s), the most
+agile flight for weaving (6.4~m/s and 4.5~s), and the survey with the longest legs for searching
+(6.9~m/s and 16~s).
+
 \subsection{Scenarios}
-\placeholder{TABLE: results/real\_world\_mapping.md (nine scenarios).}
-\subsection{Sensitivity to Assumed Inputs}
-\placeholder{TABLE: results/real\_world\_sensitivity.md.}
-\subsection{Design Rules}
-\placeholder{Short list of operational rules supported by the results.}
+Table~\ref{tab:scenarios} lists seven scenarios for a small quadcopter approaching a site defended
+by short-range radar, EO/IR cameras, or an acoustic array; Table~\ref{tab:scenresults} gives the
+results.
+
+\begin{table}[tbp]\centering\floatspacing\small
+\caption{Seven scenarios for a small quadcopter UAV and the dimensionless numbers they imply. The
+maneuver statistics are measured (Table~\ref{tab:flightlogs}); inputs marked * are assumed;
+$\ell/\rho=\sigma_v\tau_c/\rho$ is the persistence length.}\label{tab:scenarios}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}cllrrrrrrr@{}}\toprule
+ & & & $v$ & $\rho$ & $\sigma_v$ & $\tau_c$ & $t_{\rm det}$* & & \\
+ID & UAV flight & Sensor & (m/s) & (m) & (m/s) & (s) & (s) & $\Pe$ / $\Da$ & $\ell/\rho$\\\midrule
+1 & direct & radar, open terrain & 15 & 1000 & 1.0 & 3.2 & 5 & 4700 / 13 & 0.0032\\
+2 & direct & radar, heavy clutter & 15 & 1000 & 1.0 & 3.2 & 60 & 4700 / 1.1 & 0.0032\\
+3 & weaving & radar, heavy clutter & 10 & 1000 & 6.4 & 4.5 & 60 & 54 / 1.7 & 0.029\\
+4 & slow weaving & EO/IR cameras & 8 & 375 & 6.4 & 4.5 & 10 & 16 / 4.7 & 0.077\\
+5 & searching & EO/IR cameras & 3 & 375 & 6.9 & 16 & 10 & 1.5 / 12.5 & 0.29\\
+6 & searching & acoustic array & 3 & 30 & 6.9 & 16 & 2 & 0.12 / 5.0 & 3.7\\
+7 & slow weaving & acoustic array & 8 & 30 & 6.4 & 4.5 & 2 & 1.3 / 1.9 & 0.96\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[tbp]\centering\floatspacing\small
+\caption{Results for the scenarios of Table~\ref{tab:scenarios}: the best ring radius for Brownian
+(Brown.) and correlated (Corr.) maneuvers and for straight-line flight (Str.); the UAV's best chance
+under each motion model against the rings planned for each; the chance of the same UAV flying
+straight, against the straight-line ring; and the mean flight time $T$ under each model. Outages
+count as long if they last more than $T$ and as brief if they last less than $T/30$.}
+\label{tab:scenresults}
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}crrrccccccr@{}}\toprule
+ & \multicolumn{3}{c}{Ring radius (m)} & \multicolumn{2}{c}{Brownian model} &
+\multicolumn{3}{c}{Correlated maneuvers} & Straight & \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(lr){7-9}
+ID & Brown. & Corr. & Str. & Brown. & Str. & Brown. & Corr. & Str. & flight & $T$ (s)\\\midrule
+1 & 2453 & 2449 & 2453 & $<10^{-7}$ & $<10^{-7}$ & $<10^{-7}$ & $<10^{-7}$ & $<10^{-7}$ &
+$<10^{-7}$ & 300 / 300\\
+2 & 2453 & 2454 & 2453 & 0.235 & 0.235 & 0.235 & 0.235 & 0.235 & 0.235 & 300 / 300\\
+3 & 2453 & 2500 & 2453 & 0.114 & 0.114 & 0.113 & 0.113 & 0.113 & 0.114 & 450 / 453\\
+4 & 994 & 976 & 920 & 0.0044 & 0.0047 & 0.0037 & 0.0037 & 0.0038 & 0.0022 & 211 / 214\\
+5 & 1163 & 1072 & 920 & 0.0016 & 0.0027 & 0.00076 & 0.00071 & 0.00091 & $8\times10^{-8}$ & 556 / 611\\
+6 & 130 & 88 & 74 & 0.283 & 0.464 & 0.109 & 0.053 & 0.060 & 0.0015 & 15 / 62\\
+7 & 102 & 83 & 74 & 0.172 & 0.230 & 0.121 & 0.102 & 0.108 & 0.087 & 17 / 20\\\bottomrule
+\end{tabular}
+\end{table}
+
+The scenarios split by sensor along two axes: $\Pe$ says how directed the UAV is at the scale of a
+footprint, and $\ell/\rho$ whether its maneuvers look Brownian at that scale.
+
+\paragraph{Radar} Footprints of a kilometer make every measured behavior directed ($\Pe\ge54$), with
+legs under 3\% of a footprint. The straight-line plan is the best plan under both motion models:
+with memory the best ring is at most 2\% wider and lowers the UAV's chance by less than 0.001. The
+detection number decides the UAV's chance: clutter that stretches the time to an actionable
+detection from 5 to 60 seconds raises it from below $10^{-7}$ to 0.235, and weaving gains the UAV
+nothing (0.113 with memory against 0.114 flying straight, scenario 3).
+
+\paragraph{Cameras} Footprints of 375~m make the weaving UAV nearly directed ($\Pe=16$) and the
+searching UAV mixed ($\Pe=1.5$), with legs of 8\% and 29\% of a footprint. Both models call for a
+ring wider than the straight-line plan, by 8\% and 26\% under the Brownian model and by 6\% and 17\%
+with memory, and with memory the Brownian ring raises the UAV's chance over the best ring by only
+0.4\% and 8\%, against 4\% and 29\% for the straight-line ring. With a 10-second detection time
+these cameras detect the UAV with probability above 0.995 in both scenarios; maneuvering raises the
+weaving UAV's chance from 0.0022 flying straight to 0.0037, and the Brownian model doubles the
+searching UAV's (0.0016 against 0.00076).
+
+\paragraph{Acoustic arrays} With footprints of 30~m the measured legs are as long as a footprint or
+longer: one footprint for the weaving UAV ($\Pe=1.3$) and 3.7 for the searching UAV ($\Pe=0.12$).
+The Brownian model misleads. It puts the best ring at 102 to 130~m and gives the UAV a chance of
+0.17 to 0.28; with memory the best ring is at 83 to 88~m, only 13\% to 19\% wider than the
+straight-line ring, and the UAV's chance there is 0.053 to 0.102. The straight-line ring comes within
+0.007 of the best, while the Brownian ring gives the UAV 1.2 to 2.0 times its chance at the best
+ring. Flights last 15 to 62~s, so an outage counts as brief only if it lasts under about two seconds.
+
+Halving and doubling the assumed detection times and the measured diffusion coefficients (nine cases
+per scenario) moves each scenario at most into a neighboring regime and the Brownian best ring by at
+most 14\%; the UAV's chance itself depends exponentially on the detection number and is sensitive,
+from 0.06 to 0.48 in heavy clutter (scenario 2). What changes the plan is the persistence length,
+measured here for UAVs that were not evading anyone.
+
+\subsection{Design Rules}\label{sec:rules}
+The results support six rules for laying out sensors around a site.
+\begin{enumerate}[leftmargin=2em, itemsep=0pt]
+\item \emph{Find the regime first.} For the sensor's footprint and the UAV behavior of concern,
+compute the P\'eclet number $\Pe=v\rho/(\sigma_v^2\tau_c)$ and the persistence length
+$\ell/\rho=\sigma_v\tau_c/\rho$ (Table~\ref{tab:flightlogs} gives measured $\sigma_v$ and $\tau_c$);
+the same UAV is directed to a long-range sensor and may be wandering to a short-range one.
+\item \emph{Against radar, plan for straight-line flight and invest in detection speed.} The ring
+radius is set by geometry (about $2.45\rho$ for six sensors and a response line at $2\rho$), and the
+UAV's chance is governed by the time to an actionable detection.
+\item \emph{When the UAV's legs are short compared with a footprint} ($\ell$ up to about $\rho/2$,
+as for camera networks), \emph{widen the ring} beyond the straight-line plan; the Brownian ring is a
+good plan under either motion model.
+\item \emph{When the legs are as long as a footprint or longer} (as for acoustic arrays facing an
+agile or searching quadcopter), \emph{plan close to straight-line flight}, with a ring 10\% to 20\%
+wider, and treat the Brownian chance as an overestimate.
+\item \emph{When the traffic is mixed or unknown, use the minimax-regret ring}, about $3.1\rho$ for
+six sensors, $d=2$, and $\Da=1$, which keeps every UAV type within 0.05 of its best detection
+probability.
+\item \emph{Cover brief outages with spares and keep long outages short and hidden.} One spare per
+six sensors offsets brief outages at 90\% availability and two at 70\%; a long outage that the UAV
+can observe can double its chance, and with strong sensors no affordable number of spares makes up
+for it.
+\end{enumerate}

@@ -1,11 +1,83 @@
 \section{Sensor Downtime and Redundancy}\label{sec:downtime}
-% Page budget: ~4 pages. Sources: src/cdd/downtime.py; results/q4_downtime_limits.csv,
-% q4_downtime_switching.csv, q4_redundancy*.csv, q4_redundancy_rule*.csv.
+
+Sensors go down for maintenance, power loss, weather, or interference, and come back. We ask what
+downtime does to the UAV's chance and how many extra sensors make up for it, for six sensors on the
+always-on best ring of Section~\ref{sec:placement} ($d=2$, $\Da=1$ unless stated).
+
 \subsection{Markov On/Off Sensors}
-\placeholder{Two-state chain; availability p and switching rate gamma; fast and frozen limits; Jensen ordering.}
-\subsection{Brief Versus Long Outages}
-\placeholder{FIGURE: figures/q4\_downtime\_switching.png (grayscale).}
-\subsection{Aware and Unaware Drones}
-\placeholder{Limits table; best ring under each threat; figures/q4\_downtime\_limits.png (optional).}
+Each sensor fails at rate $\alpha$ and is restored at rate $\beta$, independently of the other
+sensors and of the UAV, so its state $Z_j(t)\in\{0,1\}$ is a two-state Markov chain with
+availability $p=\beta/(\alpha+\beta)$ and switching rate $\gamma=\alpha+\beta$. The UAV arrives at a
+random moment, so each sensor starts on with probability $p$. Only sensors that are on detect, and
+the UAV's chance becomes
+\begin{equation}\label{eq:udown}
+u(x)=\E\Big[\exp\Big(-\int_0^\tau\textstyle\sum_jZ_j(t)\,\kappa_j(X_t)\,dt\Big)\Big],
+\end{equation}
+averaging over both the flight and the sensor states. Two limits are exact PDE problems. When
+outages are brief compared with a flight ($\gamma\to\infty$), each sensor acts as if always on at the
+reduced rate $p\lambda_0$. When outages outlast a flight ($\gamma\to0$), the states are frozen and the
+chance is a mixture over the $2^K$ on/off patterns $S$ with probabilities
+$P(S)=p^{|S|}(1-p)^{K-|S|}$. Then it matters whether the UAV knows which sensors are down: an unaware
+UAV picks the entry point that is best on average, $F_{\rm unaware}=\max_\theta\sum_SP(S)\,u_S(R,\theta)$,
+and an aware UAV picks it afterwards, $F_{\rm aware}=\sum_SP(S)\max_\theta u_S(R,\theta)$. Jensen's
+inequality applied path by path gives $\E_Z[e^{-\int\sum_jZ_j\kappa_j}]\ge e^{-p\int\sum_j\kappa_j}$, so
+brief outages give the UAV the least at every switching rate, and a maximum of a sum is at most the
+sum of the maxima, so $F_{\rm unaware}\le F_{\rm aware}$. Between the limits we use the simulator with
+an exact two-state transition for every sensor on every step.
+
+\paragraph{Brief Versus Long Outages} We simulated the UAV's chance from the midpoint entry point (its best entry when all sensors are
+on) as $\gamma T$, the number of state correlation times in one mean flight time $T$, varies over
+four decades, from about 0.04 to 450 (40{,}000 paths per point). The chance moves from the long-outage limit to the
+brief-outage limit mostly between $\gamma T\approx1$ and $\gamma T\approx30$; the gap between the
+limits is 0.015 to 0.024 at 90\% availability and 0.042 to 0.066 at 70\%. An outage therefore counts
+as long when it lasts longer than a flight and as brief when it lasts less than about one-thirtieth
+of one.
+
+
+\paragraph{Aware and Unaware UAVs} At 90\% availability (Table~\ref{tab:downtime}), brief outages raise the UAV's best chance by 0.03 to
+0.04, and long outages it cannot see add another 0.015 to 0.024. Long outages it can see are far
+worse: its chance rises to 0.54--0.60, nearly double the always-on value for mixed UAVs and double it
+for directed UAVs, and at 70\% availability it reaches 0.78 to 0.85. Re-optimizing the ring hardly
+helps: against brief outages or an unaware UAV the best radius moves by at most 0.06 and the gain is
+below 0.001, and against an aware UAV the best ring moves inward, by up to 0.37 at 90\% availability
+and 1.1 at 70\%, but gains at most 0.009 and 0.041.
+
+\begin{table}[tbp]\centering\floatspacing\small
+\caption{The UAV's best chance at the always-on best ring for six sensors ($d=2$, $\Da=1$) under each
+kind of outage.}\label{tab:downtime}
+\begin{tabular}{@{}lcccccc@{}}\toprule
+ & \multicolumn{3}{c}{Availability 90\%} & \multicolumn{3}{c}{Availability 70\%}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Sensor condition & Wandering & Mixed & Directed & Wandering & Mixed & Directed\\\midrule
+Always on & 0.444 & 0.310 & 0.271 & 0.444 & 0.310 & 0.271\\
+Brief outages & 0.474 & 0.342 & 0.308 & 0.544 & 0.421 & 0.397\\
+Long outages, unaware UAV & 0.489 & 0.366 & 0.325 & 0.585 & 0.487 & 0.446\\
+Long outages, aware UAV & 0.599 & 0.544 & 0.563 & 0.784 & 0.801 & 0.852\\\bottomrule
+\end{tabular}
+\end{table}
+
 \subsection{How Many Sensors Make Up for Downtime?}
-\placeholder{Redundancy rule table (Da = 1, 3, 10); FIGURE: figures/q4\_redundancy.png (grayscale).}
+If downtime cannot be prevented, spare sensors can offset it. We add sensors, each time on the best
+ring for the new number (re-optimized against the aware UAV), until the UAV's best chance falls back
+to the level of six always-on sensors (Table~\ref{tab:redundancy}). Brief outages follow a simple
+rule at every detection number tried: one spare sensor at 90\% availability and two at 70\%. Long
+outages get worse as sensors get stronger, because the UAV's chance is then set by the hole an
+outage opens, which an extra sensor elsewhere on the ring barely touches. At $\Da=10$, with ten
+sensors at 90\% availability, an unaware directed UAV still gets through with chance 0.004, against
+$2.5\times10^{-5}$ for six always-on sensors, and no number of sensors we tried restores the
+always-on level against an aware UAV.
+
+\begin{table}[tbp]\centering\floatspacing\small
+\caption{Sensors needed to match six always-on sensors. Entries are the same for all three UAV types
+except where a range is given. At $\Da=1$, long-outage chances sum the likeliest outage patterns until
+the leftover probability is below $10^{-3}$ (90\%) or $10^{-2}$ (70\%) and count the rest as
+arrivals, so they are upper bounds, high by at most that amount.}\label{tab:redundancy}
+\begin{tabular}{@{}lcccccc@{}}\toprule
+ & \multicolumn{2}{c}{$\Da=1$} & \multicolumn{2}{c}{$\Da=3$} & \multicolumn{2}{c}{$\Da=10$}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Sensor condition & 90\% & 70\% & 90\% & 70\% & 90\% & 70\%\\\midrule
+Brief outages & 7 & 8 & 7 & 8 & 7 & 8\\
+Long outages, unaware UAV & 7 & 10 & 8--10 & $>10$ & 9 to $>10$ & $>10$\\
+Long outages, aware UAV & 10--11 & $>12$ & $>10$ & $>10$ & $>10$ & $>10$\\\bottomrule
+\end{tabular}
+\end{table}

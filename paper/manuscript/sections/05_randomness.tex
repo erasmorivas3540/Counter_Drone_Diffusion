@@ -1,14 +1,64 @@
-\section{Does Random Maneuvering Help the Drone?}\label{sec:randomness}
-% Page budget: ~4 pages. Sources: results/regime_map.csv, regime_spotcheck.csv,
-% regime_equal_time.csv, regime_layouts.csv, regime_gap_test.csv; notebooks/findings_so_far.ipynb.
-\subsection{Regime Map}
-\placeholder{Q1: random vs straight-line worst case over (Pe, Da); where randomness helps/harms;
-when the straight-line shortcut is accurate.}
-\placeholder{FIGURE: figures/regime\_map.png (grayscale).}
-\placeholder{Monte Carlo spot check: results/regime\_spotcheck.csv.}
-\subsection{Equal-Time Comparison}
-\placeholder{Q2: matching mean arrival time; results/regime\_equal\_time.csv.}
-\placeholder{FIGURE: figures/regime\_equal\_time.png (grayscale).}
-\subsection{Robustness to Layout and Sensor Gap}
-\placeholder{Layouts K4--K8 and ring radii; same-gap collapse; regime\_layouts / regime\_gap\_test.}
-\placeholder{FIGURE: figures/regime\_gap\_test.png or regime\_layouts.png (choose one).}
+\section{Does Random Maneuvering Help the UAV?}\label{sec:randomness}
+
+Six sensors sit on a ring of radius 2.5 around a site of radius $r_0=0.5$, inside an area of radius
+$R=5$. We vary $\Pe$ from 0.1 to 100 (12 values, evenly spaced on a log scale) and $\Da$ from 0.1 to
+10 (10 values) and compare the Brownian UAV's best chance with that of a straight-line UAV, computed
+exactly from the exposure along its best ray: $\Delta=F_{\rm random}-F_{\rm straight}$, so
+$\Delta>0$ means that randomness helps the UAV.
+
+\subsection{Regime Map (Q1)}
+Randomness helps the UAV at 75 of the 120 grid points (62.5\%), by as much as $+0.42$ at $\Pe=0.1$,
+$\Da=0.77$ (Figure~\ref{fig:regime}a). It hurts in a band of moderately to strongly directed UAVs
+facing weak sensors, but only slightly, at most $-0.048$ at $\Pe=2.3$, $\Da=0.17$, and the effect
+fades as $\Pe$ grows because a strongly directed UAV flies almost straight anyway.
+
+Two effects compete. Random motion pulls the UAV off its best ray, midway between two sensors, into
+better-covered ground, so its average exposure rises. But its exposure also varies from path to
+path, and because the chance of escaping detection, $e^{-I}$, is convex in the exposure $I$, that
+variability raises the average chance (Jensen's inequality). Against weak sensors $e^{-I}$ is nearly
+linear and the first effect wins; against strong sensors the few lucky paths that slip through gaps
+dominate, and randomness helps. Very random UAVs ($\Pe\le0.35$ in our grid) gain at every detection
+number, partly because they also reach the site sooner (Section~\ref{sec:equaltime}).
+
+\begin{figure}[tbp]\centering\floatspacing
+\includegraphics[width=\textwidth]{fig03_regime_map.pdf}
+\caption{Q1 regime map for six sensors on a ring of radius 2.5. (a) Difference between the
+Brownian and straight-line UAVs' best chances; darker means larger, hatching marks where randomness
+hurts the UAV, and the solid line is $\Delta=0$. (b) Ratio of the two chances; the straight-line
+value is within 10\% of the Brownian one only below the dashed line.}
+\label{fig:regime}
+\end{figure}
+
+The map also shows when the straight-line shortcut is safe: its value is within 10\% of the
+Brownian one only below the dashed line in Figure~\ref{fig:regime}b, at 43\% of the grid points.
+Above it the shortcut understates the UAV's chance, by more than a factor of 100 for wandering UAVs
+facing strong sensors ($1.6\times10^{-10}$ against 0.053 at $\Pe=0.1$, $\Da=10$), so a layout
+evaluated against straight-line flight can look far stronger than it is. As an independent check,
+the simulator, started from the PDE's best entry point at six points (two where randomness helps
+strongly, two where it hurts most, and two next to the switching line; 40{,}000 paths each), agrees
+with the PDE at all six ($|z|\le1.79$), and its 95\% interval excludes the straight-line value at
+all six.
+
+\subsection{Equal-Time Comparison (Q2)}\label{sec:equaltime}
+Raising $\sigma$ at fixed drift also changes how long the UAV takes to arrive. To separate speed
+from randomness, we compare the Brownian UAV with a straight-line UAV that takes the same mean time:
+with no sensors the mean arrival time from the outer edge solves $D(T''+T'/r)-vT'=-1$ with
+$T(r_0)=0$ and $T'(R)=0$, so the comparator flies at $v_{\rm eq}=(R-r_0)/T(R)$. The Brownian UAV is
+faster at small $\Pe$ (at $\Pe=0.1$ it arrives in a mean time of 1.85 instead of 4.5) and slower for
+$\Pe$ above about 0.5, where the comparator slows to as little as $0.87v$. With travel time held
+equal, randomness still helps at 87 of the 120 points (72.5\%), by up to $0.19$ (at $\Pe=0.1$,
+$\Da=2.2$), and the largest loss shrinks to $0.021$.
+Randomness itself, not speed, is what helps the UAV, at least in the Brownian limit:
+Section~\ref{sec:memory} shows that the gains shrink when maneuvers have memory and can vanish when
+the UAV's straight legs are longer than a footprint.
+
+
+\subsection{Robustness to Layout and Sensor Gap}\label{sec:gap}
+On a coarser $8\times6$ grid, randomness helps on 38\%, 65\%, and 77\% of the map for 4, 6, and 8
+sensors on a ring of radius 2.5, and on 92\%, 65\%, and 35\% for six sensors on rings of radius 1.5,
+2.5, and 3.5. More sensors and smaller rings both narrow the gap between neighboring sensors, which
+suggests that the gap $g=2a\sin(\pi/K)$, rather than $K$ and $a$ separately, sets the switching line.
+For three groups of layouts that share a gap ($g=1.8$, $2.6$, and $3.8$) but differ in $K$ and $a$,
+the sign of $\Delta$ agrees within each group at 94\%, 94\%, and 98\% of the 64 grid points, and every
+disagreement lies next to the switching line, where $|\Delta|<0.065$.
+

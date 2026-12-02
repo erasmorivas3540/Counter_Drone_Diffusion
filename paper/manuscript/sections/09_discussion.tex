@@ -1,9 +1,47 @@
 \section{Discussion}\label{sec:discussion}
-% Page budget: ~2 pages.
+
 \subsection{Implications for Counter-UAS Planning}
-\placeholder{What a planner should do differently.}
+The common assumption that a UAV flies straight is safe against long-range radar, where it is most
+often used, and nearly right again for short-range acoustic arrays, whose footprints are no longer
+than the measured straight legs of an agile or searching UAV. In between, for camera networks with
+footprints of a few hundred meters, the UAV's maneuvers matter and the best ring is wider than the
+straight-line plan. What
+decides the case is how the sensor's footprint compares with two scales of the UAV's motion: the
+distance over which drift beats random spreading, captured by the P\'eclet number, and the length of
+its straight legs, captured by the persistence length. A planner who does not know which UAVs to
+expect can use the minimax-regret ring, which gives up at most 0.05 in detection probability against
+any type we studied. Downtime deserves the same attention as coverage: brief outages are cheap to
+cover, but long outages that a UAV can observe undo much of the network's value, so maintenance
+should be brief, one sensor at a time, and unobservable.
+
+The Brownian model's errors also have a direction. With legs shorter than about a footprint, every
+case we simulated with memory, apart from one in which both chances are below $10^{-7}$, gave the
+UAV a lower chance than the Brownian model with the same long-run spread. The Brownian chance is
+therefore a cautious estimate for a defender assessing a layout, and its regime map marks where
+maneuvering can help the UAV rather than how much.
+
 \subsection{Limitations}
-\placeholder{Model assumptions: isotropic diffusion, radial drift, independent sensors, Gaussian footprints,
-2-D, single drone, assumed detection times; global optimality not proved for K = 6.}
+The UAV's random motion is isotropic, whereas real maneuvers are often mostly lateral, and its drift
+points straight at the site, whereas a UAV may follow waypoints, roads, or terrain. Sensors act
+independently with Gaussian footprints, with no false alarms, sensor fusion, terrain masking, or
+common-cause outages. The model is two-dimensional and treats one UAV at a time. The
+correlated-maneuver model is itself an assumption: it is the standard maneuver model of tracking and
+stochastic-differential-equation models fit measured UAV flight well \citep{SmithEtAl2022}, but
+turn-rate models \citep{WanEtAl2013} or heavy-tailed leg lengths could move the answers again, and
+the downtime results use the Brownian model only. The detection times of Section~\ref{sec:realworld}
+are assumed, and its maneuver statistics come from twelve flights of UAVs that were not evading
+anyone; an evading UAV may weave harder or fly longer legs, and the persistence length in particular
+changes the plan for short-range sensors. Finally, the ring's optimality is proved only in part: it is certified
+globally for four sensors in the straight-line limit and proved stationary in general, but for six
+sensors global optimality remains a conjecture supported by search.
+
 \subsection{Future Work}
-\placeholder{Swarms; adaptive/informed drones; terrain; K = 6 certificate; field data.}
+Most of all, the model needs field data on evasive flight: tracks from red-team trials, analyzed
+as the flight logs of Section~\ref{sec:flightlogs} or for their mean-squared displacement as movement
+ecologists do for animals \citep{CodlingPlankBenhamou2008}, would give $\sigma_v$, $\tau_c$, and the
+persistence length of UAVs that are trying not to be detected, and sensor trials would give
+detection times. The correlated-maneuver model has its own Feynman--Kac equation in position and
+velocity, whose solution would replace simulation in layout searches. Several UAVs flying together
+would turn the single first passage into a joint problem, and a UAV that learns sensor positions
+during flight would bridge the Brownian UAV and the fully informed UAV of surveillance-evasion games
+\citep{KimPantEtAl2026}.

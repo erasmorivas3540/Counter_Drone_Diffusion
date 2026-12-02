@@ -1,6 +1,25 @@
-% MOR order: notes section (no footnotes) -> acknowledgments/disclaimer -> references.
-\section*{Notes}
-\placeholder{Parenthetical notes marked with superscript letters (MOR does not allow footnotes).}
+% MOR order: (notes) -> acknowledgments/disclaimer -> references.
 \section*{Acknowledgments}
-\placeholder{Acknowledgments; AI-assistance disclosure [TODO: confirm MOR policy]; data/code availability
-(GitHub: github.com/erasmorivas3540).}
+% [TODO] Thank colleagues, advisors, and funders, or delete this sentence.
+[Acknowledgments to be added by the author.]
+
+\section*{Disclaimer}
+The views expressed in this article are those of the author and do not reflect the official policy
+or position of any organization with which the author is affiliated.
+
+\section*{Use of AI Tools}
+% [TODO] Check the current MORS policy on AI-assisted research and edit this statement to match
+% exactly how the tools were used.
+AI assistants, including Anthropic's Claude, were used to help write analysis code, derive and
+check proofs and asymptotic expansions, retrieve and analyze the public flight logs, and draft and
+edit the text. The author checked every
+argument, reproduced every reported number from the code in the repository below, and takes
+responsibility for the content.
+
+\section*{Code and Data Availability}
+All code, results, and figures are available at
+\url{https://github.com/erasmorivas3540/Counter_Drone_Diffusion}, with a script that redraws every
+figure from the saved results and a test suite that reproduces the validation of
+Section~\ref{sec:methods}. The flight logs of Section~\ref{sec:flightlogs} are public PX4 Flight
+Review logs (CC~BY~4.0); the repository lists their identifiers, the screening of all 38
+candidates, and the code that analyzes them.

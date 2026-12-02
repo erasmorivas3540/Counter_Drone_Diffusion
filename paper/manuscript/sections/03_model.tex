@@ -1,11 +1,89 @@
 \section{Model}\label{sec:model}
-% Page budget: ~3 pages. Source: README.md (model section), src/cdd/model.py, model.py doc.
-\subsection{Drone Motion}
-\placeholder{SDE with inward drift and diffusion; reflecting outer edge; arrival at the response line r = d.}
+
+\subsection{Geometry}
+The UAV moves in the plane toward a site at the origin. It enters on the outer edge
+$\Gamma_R=\{|x|=R\}$ of the annulus $\Omega=\{r_0<|x|<R\}$ and arrives on the inner edge
+$\Gamma_0=\{|x|=r_0\}$. In Section~\ref{sec:randomness} the arrival disk is the site itself
+($r_0=0.5$). From Section~\ref{sec:placement} on it is a response zone: a detection is useful only if
+it comes before the UAV is within a distance $d$ of the site, so $r_0=d$; without it, the best
+layout presses against the site, where detection comes too late. The approach depth is $R-r_0=4.5$
+footprint scales throughout (Figure~\ref{fig:schematic}).
+
+\begin{figure}[tbp]\centering\floatspacing
+\includegraphics[width=0.55\textwidth]{fig01_model_schematic.pdf}
+\caption{Model geometry. The UAV enters on the reflecting outer edge, here at its best entry point
+midway between two sensors, and arrives at the shaded disk. Each sensor's detection rate falls to
+61\% of its peak at distance $\rho$ (solid circles) and 14\% at $2\rho$ (dotted). A straight-line
+UAV flies the dashed ray; a Brownian UAV follows a path like the one shown.}
+\label{fig:schematic}
+\end{figure}
+
+\subsection{UAV Motion}
+The UAV's position is a Brownian motion with drift toward the site,
+\begin{equation}\label{eq:sde}
+dX_t=-v\,\frac{X_t}{|X_t|}\,dt+\sigma\,dW_t,\qquad D=\frac{\sigma^2}{2},
+\end{equation}
+where $v$ is the closing speed, $W_t$ a standard two-dimensional Brownian motion, and $D$ the
+diffusion coefficient. The UAV starts at an entry point $x\in\Gamma_R$, is reflected by the outer
+edge (it keeps heading for the site rather than leaving), and arrives at time $\tau=\inf\{t\ge0:|X_t|\le r_0\}$. The case
+$\sigma=0$ is the straight-line UAV and $v=0$ is pure wandering. The Brownian term stands for
+weaving, course changes, search patterns, and hovering.
+
+Brownian motion is a coarse-grained description. A finer one, standard in tracking
+\citep{LiJilkov2003}, gives the UAV a maneuver velocity $U_t$ with memory:
+\begin{equation}\label{eq:ouv}
+dX_t=\Big(-v\,\frac{X_t}{|X_t|}+U_t\Big)dt,\qquad
+dU_t=-\frac{U_t}{\tau_c}\,dt+\sigma_v\sqrt{2/\tau_c}\;dB_t ,
+\end{equation}
+an Ornstein--Uhlenbeck velocity with spread $\sigma_v$ in each direction and correlation time
+$\tau_c$ \citep{UhlenbeckOrnstein1930}, where $B_t$ is a second Brownian motion. Over times much
+longer than $\tau_c$ the position spreads like \eqref{eq:sde} with
+\begin{equation}\label{eq:ou}
+D=\sigma_v^2\,\tau_c ,
+\end{equation}
+and over shorter times the UAV flies nearly straight legs whose typical length is the
+\emph{persistence length} $\ell=\sigma_v\tau_c$. Holding $D$ fixed, the limit $\tau_c\to0$ is the
+Brownian model and the limit $\sigma_v\to0$ is the straight-line model. The Brownian model can
+therefore be trusted at the scale of the sensors only if the legs are short compared with a
+footprint, $\ell\ll\rho$. Section~\ref{sec:memory} tests the answers against \eqref{eq:ouv}.
+
 \subsection{Sensors and Detection}
-\placeholder{Gaussian footprints; Poisson detection with rate kappa(x); kernels considered.}
+$K$ sensors sit at $s=(s_1,\dots,s_K)$. Detection is a Poisson process whose rate depends on the
+UAV's position \citep{Koopman1956b}; sensors act independently, so their rates add:
+\begin{equation}\label{eq:kappa}
+\kappa_s(x)=\lambda_0\sum_{j=1}^{K}\exp\!\Big(-\frac{|x-s_j|^2}{2\rho^2}\Big).
+\end{equation}
+The peak rate $\lambda_0$ is the reciprocal of the mean time to a detection good enough to act on
+while the UAV sits at a sensor, and $\rho$ is the footprint scale. The rate falls to 14\% of its
+peak at $2\rho$, so we read $2\rho$ as a sensor's quoted tracking range.
+
 \subsection{Chance of Arriving Undetected}
-\placeholder{Feynman--Kac PDE with boundary conditions (equation); worst-case entry objective F(s).}
+Given its path, the UAV escapes detection with probability $\exp(-\int\kappa_s)$, so its chance of
+arriving undetected from $x$ is
+\begin{equation}\label{eq:u}
+u_s(x)=\E_x\Big[\exp\Big(-\int_0^{\tau}\kappa_s(X_t)\,dt\Big)\Big],
+\end{equation}
+which by the Feynman--Kac formula \citep{Oksendal2003} solves
+\begin{equation}\label{eq:pde}
+D\,\Delta u-v\,\partial_r u-\kappa_s u=0\ \text{in }\Omega,\qquad
+u=1\ \text{on }\Gamma_0,\qquad \partial_r u=0\ \text{on }\Gamma_R .
+\end{equation}
+The UAV chooses where to enter, and the defender plans against its best entry point:
+\begin{equation}\label{eq:F}
+F(s)=\max_{x\in\Gamma_R}u_s(x),\qquad F^*=\inf_s F(s).
+\end{equation}
+We call $F(s)$ the UAV's best chance against layout $s$. For the straight-line UAV entering at
+angle $\theta$, $u_s=e^{-I_s(\theta)/v}$, where $I_s(\theta)=\int_{r_0}^{R}\kappa_s(re^{i\theta})\,dr$
+is the exposure along the ray (identifying the plane with $\mathbb{C}$).
+
 \subsection{Dimensionless Numbers}
-\placeholder{Pe and Da; response distance d and depth R - d; parameter ranges used.}
-\placeholder{TABLE: symbols, meanings, units, ranges.}
+Measuring lengths in footprint scales ($\rho=1$) and time in footprint crossings ($\rho/v=1$)
+leaves two numbers,
+\begin{equation}\label{eq:numbers}
+\Pe=\frac{v\rho}{D},\qquad \Da=\frac{\lambda_0\rho}{v}.
+\end{equation}
+The P\'eclet number $\Pe$ measures how directed the UAV is: large values mean nearly straight
+flight, small values mean wandering. The detection number $\Da$, the expected number of detections
+while crossing one footprint at full speed, measures sensor strength. Sections~\ref{sec:placement}--\ref{sec:memory} use three UAV types:
+wandering ($\Pe=0.5$), mixed ($\Pe=2$), and directed ($\Pe=20$).
+

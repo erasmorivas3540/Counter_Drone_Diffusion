@@ -8,3 +8,13 @@ dist/
 .ipynb_checkpoints/
 .DS_Store
 results/checkpoints/
+
+# LaTeX build files (the PDFs are kept)
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz

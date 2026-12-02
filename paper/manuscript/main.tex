@@ -1,11 +1,13 @@
-% Manuscript skeleton for Military Operations Research (MORS).
-% Structure and placeholders only: no text has been drafted. See README.md for the MOR
-% requirements checklist and the page budget.
+% Manuscript for Military Operations Research (MORS). Full draft, November 2026.
+% Build: latexmk -pdf main.tex   (figures come from ../../figures/paper/, made by
+% experiments/paper_figures.py). See README.md for the MOR checklist.
 \documentclass[12pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{setspace}\doublespacing                 % MOR: double spaced, 12-point
 \usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,graphicx,xcolor}
 \usepackage[authoryear,round]{natbib}               % MOR: author-year citations
+\usepackage{enumitem}
+\usepackage{xurl}
 \usepackage[hidelinks]{hyperref}
 \usepackage{titlesec}
 % MOR heading style: major sections capitalized and bold; subsections bold Title Case;
@@ -13,11 +15,44 @@
 \titleformat{\section}{\normalfont\bfseries\MakeUppercase}{\thesection}{1em}{}
 \titleformat{\subsection}{\normalfont\bfseries}{\thesubsection}{1em}{}
 \titleformat{\subsubsection}{\normalfont}{\thesubsubsection}{1em}{}
-\newcommand{\placeholder}[1]{\par\noindent\fbox{\parbox{0.95\linewidth}{\small\ttfamily [#1]}}\par}
+% Run-in sub-subsection headings (Section 4): Title Case, not bold, as MOR asks.
+\titleformat{\paragraph}[runin]{\normalfont\itshape}{}{0pt}{}[.]
+\titlespacing*{\paragraph}{0pt}{4pt}{0.6em}
+\graphicspath{{../../figures/paper/}}
 
-\title{[TITLE --- working: Does random maneuvering help a drone slip past sensors?
-A diffusion model for counter-UAS sensor layouts]}
-\author{Erasmo Rivas}
+% Theorem-like environments share one counter.
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Pe}{\mathrm{Pe}}
+\newcommand{\Da}{\mathrm{Da}}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator*{\argmin}{arg\,min}
+% Let figures and tables share pages with text instead of sitting alone on float pages.
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.8}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+% Single spacing inside floats keeps tables and captions readable.
+\newcommand{\floatspacing}{\setstretch{1.1}}
+% MOR does not allow footnotes: notes are marked with superscript letters and collected
+% in the Notes section before the acknowledgments.
+\newcommand{\note}[1]{\textsuperscript{#1}}
+
+\title{\setstretch{1.15}Does Random Maneuvering Help\\ a UAV Slip Past Sensors?\\[4pt]
+\Large A Brownian-Motion Model for Counter-UAS Sensor Layouts}
+\author{Erasmo Rivas\\[2pt]
+\normalsize California State University, San Bernardino}
+% [TODO] Add department, email, and ORCID as MOR requests on the title page.
 \date{}
 
 \begin{document}
@@ -30,12 +65,12 @@ A diffusion model for counter-UAS sensor layouts]}
 \input{sections/05_randomness}
 \input{sections/06_placement}
 \input{sections/07_downtime}
+\input{sections/075_memory}
 \input{sections/08_real_world}
 \input{sections/09_discussion}
 \input{sections/10_conclusion}
 \input{sections/11_back_matter}
-\nocite{*}  % [TODO] remove once the text cites the references
-\bibliographystyle{plainnat}
+\bibliographystyle{apalike}   % author, year, title, journal, volume(number), pages
 \bibliography{references}
 \input{sections/12_appendices}
 \end{document}
